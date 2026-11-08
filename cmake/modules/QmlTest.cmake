@@ -2,6 +2,10 @@
 # create the corresponding executable target.
 
 # These functions respect the global STDOUT_LOGGER and ARTIFACTS_DIR variables.
+set(QUIET_LOGGER OFF CACHE BOOL "Disable test output on stdout.")
+if(NOT QUIET_LOGGER)
+    set(STDOUT_LOGGER "-o" "-,txt")
+endif()
 
 # You can use those with cmake_parse_arguments
 # if you need to wrap and mangle arguments.
