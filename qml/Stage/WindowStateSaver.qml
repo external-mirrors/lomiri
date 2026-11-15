@@ -31,6 +31,16 @@ QtObject {
 
     property int loadedState
 
+    // The window may already be Hidden by the time we save,
+    // so keep the last state that is worth restoring.
+    property int lastRestorableState: Mir.RestoredState
+    readonly property int targetState: target ? target.windowState : Mir.UnknownState
+    onTargetStateChanged: {
+        if (targetState !== Mir.UnknownState && targetState !== Mir.MinimizedState
+            && targetState !== Mir.HiddenState && targetState !== Mir.AttachedState)
+            lastRestorableState = targetState;
+    }
+
     function load(constrain) {
         var defaultWidth = units.gu(60);
         var defaultHeight = units.gu(50);
@@ -64,11 +74,7 @@ QtObject {
     }
 
     function save() {
-        var state = target.windowState;
-        if (state === Mir.MinimizedState)
-            state = target.prevWindowState;
-
-        WindowStateStorage.saveState(target.appId, state);
+        WindowStateStorage.saveState(target.appId, lastRestorableState);
         WindowStateStorage.saveGeometry(target.appId, Qt.rect(target.normalX, target.normalY, target.normalWidth, target.normalHeight));
     }
 }
