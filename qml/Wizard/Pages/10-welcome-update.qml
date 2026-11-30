@@ -31,9 +31,12 @@ LocalComponents.Page {
     onlyOnUpdate: true
 
     // XXX: make this distro-agnostic in the future
-    property string distroName: System.distroName
+    property bool distroDetected: System.distroDetected
     property string distroVersion:
         SystemImage.versionTag || System.version.split("Base-Version: ")[1]
+    property string distroName: System.distroName
+    property string distroNameVersion:
+        distroName === '' ? '' : `${distroName} ${distroVersion}`
 
     Component.onCompleted: {
         state = "reanchored";
@@ -94,9 +97,13 @@ LocalComponents.Page {
             fontSize: "x-large"
             font.weight: Font.Light
             lineHeight: 1.2
-            // TRANSLATORS: %1 contains the distro name, %2 the version
-            text: i18n.tr("Welcome to %1 %2")
-                .arg(distroName).arg(distroVersion)
+            text: distroNameVersion === ""
+                ? i18n.tr("Welcome to Lomiri")
+                : (distroDetected
+                    // TRANSLATORS: %1 is the detected distro name and version
+                    ? i18n.tr("Welcome to Lomiri on %1").arg(distroNameVersion)
+                    // TRANSLATORS: %1 is the set distro name and version
+                    : i18n.tr("Welcome to %1").arg(distroNameVersion))
             color: whiteColor
         }
 
@@ -111,9 +118,15 @@ LocalComponents.Page {
             fontSize: "large"
             font.weight: Font.Light
             lineHeight: 1.2
-            // TRANSLATORS: %1 contains the distro name, %2 the version
-            text: i18n.tr("We will make sure your device is ready to use %1 %2")
-                .arg(distroName).arg(distroVersion)
+            text: distroNameVersion === ""
+                ? i18n.tr("We will make sure your device is ready to use Lomiri")
+                : (distroDetected
+                    // TRANSLATORS: %1 is the detected distro name and version
+                    ? i18n.tr("We will make sure your device is ready to use Lomiri on %1")
+                        .arg(distroNameVersion)
+                    // TRANSLATORS: %1 is the set distro name and version
+                    : i18n.tr("We will make sure your device is ready to use %1")
+                        .arg(distroNameVersion))
             color: whiteColor
         }
 

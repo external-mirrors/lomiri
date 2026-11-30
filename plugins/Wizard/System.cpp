@@ -31,7 +31,6 @@
 #include <QStringBuilder>
 
 #include <glib.h>
-#include <libintl.h>
 
 System::System()
     : QObject()
@@ -43,6 +42,17 @@ System::System()
         m_fsWatcher.addPath(wizardEnabledPath());
     }
     connect(&m_fsWatcher, &QFileSystemWatcher::fileChanged, this, &System::watcherFileChanged);
+
+#ifdef LOMIRI_DISPLAYED_DISTRO_NAME
+    m_distroName = QStringLiteral(LOMIRI_DISPLAYED_DISTRO_NAME);
+#else
+    g_autofree gchar * osInfoDistroName = g_get_os_info(G_OS_INFO_KEY_NAME);
+    if (osInfoDistroName) {
+        m_distroDetected = true;
+        m_distroName = QString::fromLocal8Bit(osInfoDistroName);
+    }
+    // distroName defaults to empty string
+#endif
 }
 
 QString System::wizardEnabledPath()
@@ -206,16 +216,12 @@ void System::skipUntilFinishedPage()
     settings.sync();
 }
 
+bool System::isDistroDetected() const
+{
+    return m_distroDetected;
+}
+
 QString System::distroName() const
 {
-#ifdef LOMIRI_DISPLAYED_DISTRO_NAME
-    return QStringLiteral(LOMIRI_DISPLAYED_DISTRO_NAME);
-#else
-    g_autofree gchar * name = g_get_os_info(G_OS_INFO_KEY_NAME);
-    if (name)
-        return QString::fromUtf8(gettext("Lomiri on %1"))
-            .arg(QString::fromLocal8Bit(name));
-
-    return QStringLiteral("Lomiri");
-#endif
+    return m_distroName;
 }
