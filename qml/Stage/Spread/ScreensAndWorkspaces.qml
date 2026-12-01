@@ -56,7 +56,15 @@ Item {
             delegate: Item {
                 height: root.height - units.gu(6)
                 width: workspaces.width
-                visible: (deviceConfiguration.category == "phone" && index !== 0) || deviceConfiguration.category != "phone"
+                visible: {
+                    if (deviceConfiguration.category === "phone")
+                        return index !== 0;
+
+                    if (deviceConfiguration.category === "tablet")
+                        return Screens.count === 1 || (Screens.count > 1 && index !== 0);
+
+                    return true;
+                }
 
                 Item {
                     id: header
