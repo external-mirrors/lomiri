@@ -1,4 +1,6 @@
 usr/bin/lomiri-greeter-wrapper
+usr/lib/systemd/user/lomiri-greeter.target
+usr/lib/systemd/user/lomiri-greeter@.path
 usr/share/lightdm/greeters/lomiri-greeter.desktop
 usr/share/lightdm/lightdm.conf.d/51-lomiri-greeter.conf
 usr/share/polkit-1/rules.d/lomiri-greeter.rules
