@@ -1,0 +1,15 @@
+[Unit]
+Description=Lomiri Greeter services
+
+Requires=maliit-server.service
+Requires=lomiri-indicators.target
+Requires=dbus.socket basic.target
+Wants=pulseaudio.socket
+
+After=basic.target dbus.socket
+After=pulseaudio.socket
+After=maliit-server.service
+After=lomiri-indicators.target
+
+Before=exit.target shutdown.target
+Conflicts=exit.target shutdown.target
