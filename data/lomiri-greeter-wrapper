@@ -29,7 +29,6 @@ cleanup()
     if [ -n "$CMD_PID" ]; then
         kill "$CMD_PID"
     fi
-
     exit 0
 }
 
@@ -99,24 +98,25 @@ fi
 
 export GRID_UNIT_PX="${GRID_UNIT_PX:-18}"
 
-rm "${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY}"
+# Ensure *we* set up a fresh Wayland display
+rm -f "${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY}"
 
+# Use a .path unit to trigger the launch of necessary components
+# within the systemd paradigm when our Greeter execution finalized
+# creating its socket, followed by a systemd target unit carrying
+# the bare minimum of dependencies right afterwards.
+PATH_UNIT_INSTANCE="lomiri-greeter@${WAYLAND_DISPLAY}.path"
+
+# Make systemd pick everything up
+systemctl --user start ${PATH_UNIT_INSTANCE}
+
+# Now we can launch our Greeter, let it spawn the socket, and have
+# systemd handle the dance of managing dependencies launching.
+# Wait until the Greeter has finished execution.
 exec env $MIR_SOCKET_ARG $TOUCH_WRAPPER $@ &
 CMD_PID=$!
-
-count=0
-limit=60
-while [ true ]; do
-    count=$((count + 1))
-    [ $count -gt $limit ] && break
-    [ -e "${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY}" ] && break
-    sleep 1s
-done
-
-systemctl --user restart maliit-server.service --no-block
-systemctl --user restart lomiri-indicators.target --no-block
-
 wait $CMD_PID
 CMD_PID=
 
+# We're done!
 systemctl --user start exit.target --no-block
