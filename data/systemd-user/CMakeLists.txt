@@ -31,6 +31,14 @@ if (${SYSTEMD_FOUND})
 
     install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/lomiri-indicators.target" DESTINATION "${SYSTEMD_USER_UNIT_DIR}")
 
+    # lomiri-greeter.target
+
+    install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/lomiri-greeter.target" DESTINATION "${SYSTEMD_USER_UNIT_DIR}")
+
+    # lomiri-greeter@.path
+
+    install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/lomiri-greeter@.path" DESTINATION "${SYSTEMD_USER_UNIT_DIR}")
+
 endif()
 
 # lomiri-systemd-wrapper

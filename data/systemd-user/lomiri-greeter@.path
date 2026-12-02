@@ -1,0 +1,13 @@
+[Unit]
+Description=Lomiri Greeter socket watch
+Requires=basic.target dbus.socket
+After=basic.target dbus.socket
+
+# Disallow an accidental instantiation of this unit
+# for anything other than the login manager's user
+ConditionUser=lightdm
+
+[Path]
+# $XDG_RUNTIME_DIR/$WAYLAND_DISLAY
+PathExists=%t/%i
+Unit=lomiri-greeter.target
