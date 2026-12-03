@@ -12,7 +12,7 @@ if (${SYSTEMD_FOUND})
 
     # lomiri-<MODE>.service
 
-    set(MODES full-greeter full-shell greeter shell)
+    set(MODES full-greeter full-shell shell)
 
     foreach(MODE ${MODES})
         configure_file(
