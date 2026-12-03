@@ -1,5 +1,6 @@
 etc/lomiri/devices.conf
-usr/lib/systemd/user/*
+usr/lib/systemd/user/lomiri-*.service
+usr/lib/systemd/user/lomiri-indicators.target
 usr/libexec/Xwayland.lomiri
 usr/libexec/lomiri-systemd-wrapper
 usr/share/accountsservice/interfaces
