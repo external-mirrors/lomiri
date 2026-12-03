@@ -54,9 +54,9 @@ void DisplayConfigurationStorage::save(const miroil::DisplayId &displayId, const
     QFile f(dbPath + stringFromEdid(displayId.edid) + ".edid");
 
     QJsonObject json;
-    if (options.used.is_set()) json.insert("used", options.used.value());
-    if (options.clone_output_index.is_set()) json.insert("clone_output_index", static_cast<int>(options.clone_output_index.value()));
-    if (options.mode.is_set()) {
+    if (options.used) json.insert("used", options.used.value());
+    if (options.clone_output_index) json.insert("clone_output_index", static_cast<int>(options.clone_output_index.value()));
+    if (options.mode) {
         auto const& mode = options.mode.value();
 
         QString sz(QString("%1x%2").arg(mode.size.width.as_int()).arg(mode.size.height.as_int()));
@@ -66,9 +66,9 @@ void DisplayConfigurationStorage::save(const miroil::DisplayId &displayId, const
                              });
         json.insert("mode", jsonMode);
     }
-    if (options.orientation.is_set()) json.insert("orientation", static_cast<int>(options.orientation.value()));
-    if (options.form_factor.is_set()) json.insert("form_factor", static_cast<int>(options.form_factor.value()));
-    if (options.scale.is_set()) json.insert("scale", options.scale.value());
+    if (options.orientation) json.insert("orientation", static_cast<int>(options.orientation.value()));
+    if (options.form_factor) json.insert("form_factor", static_cast<int>(options.form_factor.value()));
+    if (options.scale) json.insert("scale", options.scale.value());
 
     if (f.open(QIODevice::WriteOnly)) {
         QJsonDocument saveDoc(json);
