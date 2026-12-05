@@ -1158,6 +1158,16 @@ FocusScope {
                 width: decoratedWindow.implicitWidth
                 height: decoratedWindow.implicitHeight
 
+                Connections {
+                    target: greeter
+                    function onActiveChanged() {
+                        if (greeter.active) appDelegate.focus = false;
+                    }
+                    function onFullyShownChanged() {
+                        if (greeter.fullyShown) appDelegate.focus = false;
+                    }
+                }
+
                 // requestedX/Y/width/height is what we ask the actual surface to be.
                 // Do not write to those, they will be set by states
                 property real requestedX: windowedX
