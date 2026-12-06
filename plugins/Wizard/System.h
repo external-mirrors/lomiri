@@ -29,6 +29,7 @@ class System : public QObject
     Q_PROPERTY(bool wizardEnabled READ wizardEnabled WRITE setWizardEnabled NOTIFY wizardEnabledChanged)
     Q_PROPERTY(QString version READ version NOTIFY versionChanged)
     Q_PROPERTY(bool isUpdate READ isUpdate NOTIFY isUpdateChanged)
+    Q_PROPERTY(bool distroDetected READ isDistroDetected CONSTANT)
     Q_PROPERTY(QString distroName READ distroName CONSTANT)
 
 public:
@@ -42,6 +43,7 @@ public:
 
     QString version() const;
     bool isUpdate() const;
+    bool isDistroDetected() const;
     QString distroName() const;
 
     void setWizardEnabled(bool enabled);
@@ -73,6 +75,8 @@ private:
     static bool wizardPathExists();
 
     QFileSystemWatcher m_fsWatcher;
+    bool m_distroDetected = false;
+    QString m_distroName;
 };
 
 #endif

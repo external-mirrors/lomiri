@@ -91,8 +91,13 @@ LocalComponents.Page {
             text: (
                 System.isUpdate
                     ? i18n.tr("Welcome Back")
-                    // TRANSLATORS: %1 contains the distro name
-                    : i18n.tr("Welcome to %1").arg(System.distroName)
+                    : (System.distroName === ""
+                        ? i18n.tr("Welcome to Lomiri")
+                        : (System.distroDetected
+                            // TRANSLATORS: %1 is the detected distro name
+                            ? i18n.tr("Welcome to Lomiri on %1").arg(System.distroName)
+                            // TRANSLATORS: %1 is the set distro name
+                            : i18n.tr("Welcome to %1").arg(System.distroName)))
             )
             color: whiteColor
         }
