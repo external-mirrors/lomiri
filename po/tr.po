@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: unity\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-24 18:23+0000\n"
-"PO-Revision-Date: 2026-03-27 15:09+0000\n"
-"Last-Translator: ern1243423423 <ernk33618@gmail.com>\n"
-"Language-Team: Turkish <https://hosted.weblate.org/projects/lomiri/lomiri/tr/"
-">\n"
+"PO-Revision-Date: 2026-12-06 20:21+0000\n"
+"Last-Translator: Soleil <xsoleils@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Turkish <https://hosted.weblate.org/projects/lomiri/lomiri/"
+"tr/>\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 "X-Launchpad-Export-Date: 2016-11-23 06:36+0000\n"
 
 #: data/lomiri.desktop.in:3 qml/Components/KeyboardShortcutsOverlay.qml:55
@@ -25,27 +25,24 @@ msgid "Lomiri"
 msgstr "Lomiri"
 
 #: data/lomiri.desktop.in:4
-#, fuzzy
 msgid "The converged Lomiri shell"
-msgstr "Birleştirilmiş Lomiri kabuğu"
+msgstr "Yakınsak Lomiri kabuğu"
 
 #: data/lomiri-greeter.desktop.in:3
 msgid "Lomiri Greeter"
 msgstr "Lomiri Karşılayıcı"
 
 #: data/lomiri-greeter.desktop.in:4
-#, fuzzy
 msgid "The converged Lomiri shell's Greeter"
-msgstr "Birleştirilmiş Lomiri kabuğunun Karşılayıcısı"
+msgstr "Yakınsak Lomiri kabuğunun Karşılayıcısı"
 
 #: data/indicators-client.desktop.in:3
 msgid "Indicators Client"
 msgstr "Göstergeler İstemcisi"
 
 #: data/indicators-client.desktop.in:4
-#, fuzzy
 msgid "Application for testing the Indicators system"
-msgstr "Göstergeler sistemini test etmek için başvuru"
+msgstr "Göstergeler sistemini test etme uygulaması"
 
 #: plugins/LightDM/Greeter.cpp:199
 msgid "Password: "
@@ -105,7 +102,6 @@ msgid "DVI"
 msgstr "DVI"
 
 #: plugins/WindowManager/Screen.cpp:168
-#, fuzzy
 msgid "Composite"
 msgstr "Kompozit"
 
@@ -288,26 +284,20 @@ msgid "Switches applications via the launcher."
 msgstr "Başlatıcı üzerinden uygulamaları değiştirir."
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:177
-#, fuzzy
-#| msgid "Super + 0 to 9"
 msgid "Super + 1 to 0"
-msgstr "Super + 0'dan 9'a"
+msgstr "Super + 1 ila 0"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:182
 msgid "Same as clicking on a launcher icon."
 msgstr "Başlatıcı ikonuna tıklamakla aynıdır."
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:190
-#, fuzzy
-#| msgid "Super + W"
 msgid "Super + A"
-msgstr "Super + W"
+msgstr "Super + A"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:195
-#, fuzzy
-#| msgid "Open the launcher"
 msgid "Opens the Application Drawer."
-msgstr "Başlatıcıyı aç"
+msgstr "Uygulama Çekmecesini açar."
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:206
 msgid "Switching"
@@ -501,10 +491,8 @@ msgstr ""
 "bir touchpad olarak bu ekranı kullanın."
 
 #: qml/Components/VirtualTouchPad.qml:381
-#, fuzzy
-#| msgid "Tap to return to call..."
 msgid "Tap left button to click."
-msgstr "Çağrıya dönmek için dokunun..."
+msgstr "Tıklamak için sol düğmeye dokunun."
 
 #: qml/Components/VirtualTouchPad.qml:393
 msgid "Tap right button to right click."
@@ -512,11 +500,11 @@ msgstr "Sağ tıklamak için sağ tuşa basın."
 
 #: qml/Components/VirtualTouchPad.qml:405
 msgid "Swipe with two fingers to scroll."
-msgstr ""
+msgstr "Kaydırmak için iki parmakla sürükleyin."
 
 #: qml/Components/VirtualTouchPad.qml:450
 msgid "Find more settings in the system settings."
-msgstr ""
+msgstr "Sistem ayarlarında daha fazla ayar bulun."
 
 #: qml/Greeter/CoverPage.qml:161
 msgid "Fully charged"
@@ -541,12 +529,12 @@ msgstr[1] "%1 dakikalar"
 #: qml/Greeter/CoverPage.qml:179
 #, qt-format
 msgid "%1, %2 until full"
-msgstr ""
+msgstr "%1, dolmasına %2 kaldı"
 
 #: qml/Greeter/CoverPage.qml:182
 #, qt-format
 msgid "%1 until full"
-msgstr ""
+msgstr "Dolmasına %1 kaldı"
 
 #: qml/Greeter/CoverPage.qml:198
 #: tests/qmltests/Greeter/tst_GreeterView.qml:1242
@@ -581,16 +569,12 @@ msgstr "Tekrar deneyin"
 
 #: qml/Greeter/Greeter.qml:638 tests/qmltests/Greeter/tst_Greeter.qml:552
 #: tests/qmltests/Greeter/tst_Greeter.qml:603
-#, fuzzy
-#| msgid "Enter passphrase"
 msgid "Enter passphrase to unlock"
-msgstr "Parolayı girin"
+msgstr "Kilidi açmak için parolayı girin"
 
 #: qml/Greeter/Greeter.qml:639
-#, fuzzy
-#| msgid "Enter passcode"
 msgid "Enter passcode to unlock"
-msgstr "Parolayı girin"
+msgstr "Kilidi açmak için şifreyi girin"
 
 #: qml/Greeter/GreeterView.qml:472
 msgid "Emergency"
@@ -626,7 +610,7 @@ msgstr "Şifreyi göster"
 
 #: qml/Notifications/Notification.qml:318
 msgid "New message"
-msgstr ""
+msgstr "Yeni ileti"
 
 #: qml/Panel/ActiveCallHint.qml:79
 msgid "Tap to return to call..."
@@ -708,13 +692,11 @@ msgstr ""
 
 #: qml/Stage/Stage.qml:994
 msgid "No running apps"
-msgstr ""
+msgstr "Çalışan uygulama yok"
 
 #: qml/Tutorial/TutorialLeftLong.qml:49
-#, fuzzy
-#| msgid "Long swipe from the left edge to open the Today scope"
 msgid "Long swipe from the left edge to open the Application Drawer"
-msgstr "Bugün kapsamını açmak için sol kenardan uzun kaydırın"
+msgstr "Uygulama Çekmecesini açmak için sol kenardan uzun kaydırın"
 
 #: qml/Tutorial/TutorialLeft.qml:47
 msgid "Short swipe from the left edge to open the launcher"
@@ -753,16 +735,15 @@ msgstr "Sonraki"
 
 #. TRANSLATORS: %1 contains the distro name, %2 the version
 #: qml/Wizard/Pages/10-welcome-update.qml:98
-#, fuzzy, qt-format
+#, qt-format
 msgid "Welcome to %1 %2"
-msgstr "Ubuntu'ya Hoş Geldiniz"
+msgstr "%1 %2 sistemine hoş geldiniz"
 
 #. TRANSLATORS: %1 contains the distro name, %2 the version
 #: qml/Wizard/Pages/10-welcome-update.qml:115
-#, fuzzy, qt-format
-#| msgid "We will make sure your device is ready to use "
+#, qt-format
 msgid "We will make sure your device is ready to use %1 %2"
-msgstr "Cihazınızın kullanıma hazır olduğundan emin olacağız. "
+msgstr "Cihazınızın %1 %2 kullanımına hazır olmasını sağlayacağız"
 
 #: qml/Wizard/Pages/11-changelog.qml:28
 msgid "What's new"
@@ -854,12 +835,9 @@ msgstr ""
 "otomatik olarak yeniden başlar."
 
 #: qml/Wizard/Pages/79-system-update.qml:96
-#, fuzzy
-#| msgctxt "string identifying name of the update"
-#| msgid "Ubuntu system"
 msgctxt "string identifying name of the update"
 msgid "Ubuntu Touch system"
-msgstr "Ubuntu sistem"
+msgstr "Ubuntu Touch sistemi"
 
 #: qml/Wizard/Pages/79-system-update.qml:103
 #, qt-format
@@ -881,9 +859,9 @@ msgstr "Tekrar hoş geldiniz"
 
 #. TRANSLATORS: %1 contains the distro name
 #: qml/Wizard/Pages/80-finished.qml:95
-#, fuzzy, qt-format
+#, qt-format
 msgid "Welcome to %1"
-msgstr "Ubuntu'ya Hoş Geldiniz"
+msgstr "%1 sistemine hoş geldiniz"
 
 #: qml/Wizard/Pages/80-finished.qml:111
 msgid "You are ready to use your device now"
@@ -916,10 +894,8 @@ msgid "Lock Screen Passcode"
 msgstr "Kilit Ekranı Parola"
 
 #: qml/Wizard/Pages/passcode-desktop.qml:68
-#, fuzzy
-#| msgid "Enter 4 numbers to setup your passcode"
 msgid "Enter at least 4 numbers to setup your passcode"
-msgstr "Kurulum için 4 numaralı şifrenizi girin"
+msgstr "Şifrenizi ayarlamak için en az 4 rakam girin"
 
 #: qml/Wizard/Pages/passcode-desktop.qml:84
 #: qml/Wizard/Pages/passcode-set.qml:54
@@ -939,10 +915,8 @@ msgid "Passcodes do not match"
 msgstr "Parola eşleşmiyor"
 
 #: qml/Wizard/Pages/passcode-set.qml:62
-#, fuzzy
-#| msgid "Passcode must be 4 characters long"
 msgid "Passcode must be at least 4 characters long"
-msgstr "Parola 4 karakteden uzun olmalı"
+msgstr "Şifre en az 4 karakter uzunluğunda olmalıdır"
 
 #: qml/Wizard/Pages/password-set.qml:31
 msgid "Lock Screen Password"
