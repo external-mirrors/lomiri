@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: unity\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-24 18:23+0000\n"
-"PO-Revision-Date: 2026-12-06 20:21+0000\n"
+"PO-Revision-Date: 2026-12-07 19:12+0000\n"
 "Last-Translator: Soleil <xsoleils@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/lomiri/lomiri/"
 "tr/>\n"
@@ -134,10 +134,9 @@ msgid "Virtual"
 msgstr "Sanal"
 
 #: plugins/Wizard/System.cpp:216
-#, fuzzy, qt-format
-#| msgid "Lomiri"
+#, qt-format
 msgid "Lomiri on %1"
-msgstr "Lomiri"
+msgstr "%1 üzerinde Lomiri"
 
 #: qml/Components/Dialogs.qml:188
 msgctxt "Title: Lock/Log out dialog"
@@ -190,7 +189,9 @@ msgstr "Güç"
 msgid ""
 "Are you sure you would like\n"
 "to power off?"
-msgstr "Bilgisayarı kapatmak istediğinize emin misiniz?"
+msgstr ""
+"Kapatmak istediğinize\n"
+"emin misiniz?"
 
 #: qml/Components/Dialogs.qml:260
 msgctxt "Button: Power off the system"
@@ -205,7 +206,7 @@ msgstr "Yeniden başlat"
 #: qml/Components/Dialogs.qml:288
 msgctxt "Button: Restart the system to Recovery"
 msgid "Restart to Recovery"
-msgstr ""
+msgstr "Kurtarma Modunda Yeniden Başlat"
 
 #: qml/Components/Dialogs.qml:302
 msgid "Screenshot"
@@ -221,7 +222,7 @@ msgstr "PrtScr"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:67
 msgid "Takes a screenshot."
-msgstr "Ekran görüntüsü al"
+msgstr "Ekran görüntüsü alır."
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:75
 msgid "Alt + PrtScr"
@@ -233,7 +234,7 @@ msgstr "Geçerli pencerenin ekran görüntüsünü alır."
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:88
 msgid "Super + Space"
-msgstr "Super + Space"
+msgstr "Super + Boşluk"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:93
 msgid "Switches to next keyboard layout."
@@ -241,7 +242,7 @@ msgstr "Bir sonraki klavye düzenine geçer."
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:101
 msgid "Super + Shift + Space"
-msgstr "Super + Shift + Space"
+msgstr "Super + Shift + Boşluk"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:106
 msgid "Switches to previous keyboard layout."
@@ -341,7 +342,7 @@ msgstr "Tüm pencereleri simge durumuna küçültür."
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:280
 msgid "Ctrl + Super + Up"
-msgstr "CTRL + Super +Up"
+msgstr "Ctrl + Super + Yukarı"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:285
 msgid "Maximizes the current window."
@@ -374,69 +375,55 @@ msgstr "Geçerli pencereyi kapatır."
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:335
 msgid "Screens and Workspaces"
-msgstr ""
+msgstr "Ekranlar ve Çalışma Alanları"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:342
-#, fuzzy
-#| msgid "Ctrl + Super + Left or Right"
 msgid "Ctrl + Alt + Left or Right"
-msgstr "Ctrl + Super + sol ya da sağ"
+msgstr "Ctrl + Alt + Sol veya Sağ"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:347
-#, fuzzy
-#| msgid "Switches between applications."
 msgid "Switches between workspaces."
-msgstr "Uygulamalar arası geçiş yapar."
+msgstr "Çalışma alanları arasında geçiş yapar."
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:355
-#, fuzzy
-#| msgid "Ctrl + Alt + T"
 msgid "Ctrl + Alt + Up or Down"
-msgstr "Ctrl + Alt + T"
+msgstr "Ctrl + Alt + Yukarı veya Aşağı"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:360
-#, fuzzy
-#| msgid "Switches between applications."
 msgid "Switches between screens."
-msgstr "Uygulamalar arası geçiş yapar."
+msgstr "Ekranlar arasında geçiş yapar."
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:368
-#, fuzzy
-#| msgid "Ctrl + Super + Left or Right"
 msgid "Ctrl + Alt + Shift + Left or Right"
-msgstr "Ctrl + Super + sol ya da sağ"
+msgstr "Ctrl + Alt + Shift + Sol veya Sağ"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:373
 msgid "Moves current app between workspaces."
-msgstr ""
+msgstr "Geçerli uygulamayı çalışma alanları arasında taşır."
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:381
-#, fuzzy
-#| msgid "Ctrl + Super + Down"
 msgid "Ctrl + Alt + Shift + Up or Down"
-msgstr "Ctrl + Super + Aşağı"
+msgstr "Ctrl + Alt + Shift + Yukarı veya Aşağı"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:386
 msgid "Moves current app between screens."
-msgstr ""
+msgstr "Geçerli uygulamayı ekranlar arasında taşır."
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:397
 msgid "Stages"
-msgstr ""
+msgstr "Bölmeler"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:404
-#, fuzzy
-#| msgid "Super + W"
 msgid "Super + S"
-msgstr "Super + W"
+msgstr "Super + S"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:409
 msgid "Shows or hides the side stage."
-msgstr ""
+msgstr "Yan bölmeyi gösterir veya gizler."
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:423
 msgid "Moves app between main stage and side stage."
-msgstr ""
+msgstr "Uygulamayı ana bölme ile yan bölme arasında taşır."
 
 #: qml/Components/Lockscreen.qml:223 qml/Greeter/GreeterView.qml:472
 msgid "Return to Call"
@@ -452,7 +439,7 @@ msgstr "TAMAM"
 
 #: qml/Components/ModeSwitchWarningDialog.qml:33
 msgid "Apps may have unsaved data:"
-msgstr "Kaydedilmemiş uygulama verileri olabilir"
+msgstr "Kaydedilmemiş uygulama verileri olabilir:"
 
 #: qml/Components/ModeSwitchWarningDialog.qml:60
 msgctxt ""
@@ -557,8 +544,8 @@ msgstr "Çok sayıda parola hatası yaptığınız için kilitlendiniz."
 #, qt-format
 msgid "Please wait %1 minute and then try again…"
 msgid_plural "Please wait %1 minutes and then try again…"
-msgstr[0] "Lütfen %1 dakika bekleyin ve yeniden deneyin..."
-msgstr[1] "Lütfen %1 dakika bekleyin ve yeniden deneyin..."
+msgstr[0] "Lütfen %1 dakika bekleyin ve yeniden deneyin…"
+msgstr[1] "Lütfen %1 dakika bekleyin ve yeniden deneyin…"
 
 #: qml/Greeter/Greeter.qml:637 tests/qmltests/Greeter/tst_Greeter.qml:578
 #: tests/qmltests/Greeter/tst_Greeter.qml:597
@@ -598,11 +585,11 @@ msgstr "Ara…"
 
 #: qml/Launcher/PullToRefreshScopeStyle.qml:56
 msgid "Pull to refresh…"
-msgstr "Yenilemek için çekin..."
+msgstr "Yenilemek için çekin…"
 
 #: qml/Launcher/PullToRefreshScopeStyle.qml:61
 msgid "Release to refresh…"
-msgstr "Yenilemek için bırakın..."
+msgstr "Yenilemek için bırakın…"
 
 #: qml/Notifications/NotificationMenuItemFactory.qml:124
 msgid "Show password"
@@ -642,7 +629,7 @@ msgstr "%1 kaldı"
 
 #: qml/Panel/Indicators/IndicatorMenuItemFactory.qml:1129
 msgid "In queue…"
-msgstr "Beklemede..."
+msgstr "Beklemede…"
 
 #: qml/Panel/Indicators/IndicatorMenuItemFactory.qml:1133
 msgid "Downloading"
@@ -687,8 +674,7 @@ msgstr "Geri"
 #: qml/Stage/SideStage.qml:88
 msgid "Drag using 3 fingers any application from one window to the other"
 msgstr ""
-"Diğer bir pencereden herhangi bir uygulamayı 3 parmağınızı  kullanarak "
-"sürükleyin"
+"Herhangi bir uygulamayı 3 parmağınızla bir pencereden diğerine sürükleyin"
 
 #: qml/Stage/Stage.qml:994
 msgid "No running apps"
@@ -777,7 +763,7 @@ msgstr "Wi-Fi'ye Bağlan"
 
 #: qml/Wizard/Pages/30-wifi.qml:138
 msgid "Connected"
-msgstr "Bağlandı"
+msgstr "Bağlı"
 
 #: qml/Wizard/Pages/30-wifi.qml:171
 msgid "Available Wi-Fi networks"
@@ -887,7 +873,7 @@ msgstr "Geçersiz parola."
 #: qml/Wizard/Pages/passcode-confirm.qml:45
 msgctxt "Enter the passcode again"
 msgid "Please re-enter."
-msgstr "Lütfen yeniden girin"
+msgstr "Lütfen yeniden girin."
 
 #: qml/Wizard/Pages/passcode-desktop.qml:31
 msgid "Lock Screen Passcode"
@@ -958,7 +944,7 @@ msgstr ""
 
 #: qml/Wizard/Pages/sim.qml:90
 msgid "To proceed with no SIM tap Skip."
-msgstr "SIM kartı olmadan devam etmek için Geç'e basın"
+msgstr "SIM kart olmadan devam etmek için Geç'e dokunun."
 
 #: qml/Wizard/PasswordMeter.qml:87
 msgid "Password too short"
