@@ -113,10 +113,7 @@ systemctl --user start ${PATH_UNIT_INSTANCE}
 # Now we can launch our Greeter, let it spawn the socket, and have
 # systemd handle the dance of managing dependencies launching.
 # Wait until the Greeter has finished execution.
-exec env $MIR_SOCKET_ARG $TOUCH_WRAPPER $@ &
-CMD_PID=$!
-wait $CMD_PID
-CMD_PID=
+env $MIR_SOCKET_ARG $TOUCH_WRAPPER $@
 
 # We're done!
 systemctl --user start exit.target --no-block
