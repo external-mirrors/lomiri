@@ -90,6 +90,20 @@ public:
                 return false;
             }
         }
+
+        if (!query.exec(QStringLiteral("PRAGMA user_version;")) || !query.next()) {
+            logSqlError(query);
+            return false;
+        }
+        // Version 0 stored Lomiri's own window state enum, which does not
+        // map to Mir::State, so drop those rows once.
+        if (query.value(0).toInt() < 1) {
+            if (!query.exec(QStringLiteral("DELETE FROM state;"))
+                    || !query.exec(QStringLiteral("PRAGMA user_version = 1;"))) {
+                logSqlError(query);
+                return false;
+            }
+        }
         m_ok = true;
         return true;
     }
