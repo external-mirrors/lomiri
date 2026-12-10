@@ -17,57 +17,31 @@
 
 #include "mockuinput.h"
 
-#include <QFile>
-#include <QDebug>
-#include <QDateTime>
-
-#include <unistd.h>
-
 MockUInput::MockUInput(QObject *parent) :
     QObject(parent)
 {
 }
 
-MockUInput::~MockUInput()
+void MockUInput::createTouchpad(qreal width, qreal height, qreal pixelsPerMm)
 {
-}
-
-void MockUInput::createMouse()
-{
-    if (m_mouseCreated) {
-        qDebug() << "Already have a virtual device. Not creating another one.";
-        return;
+    Q_EMIT touchpadCreated(width, height, pixelsPerMm);
+    if (m_touchpadCreated) {
+        removeTouchpad();
     }
-    m_mouseCreated = true;
-    Q_EMIT mouseCreated();
+    m_touchpadCreated = true;
 }
 
-void MockUInput::removeMouse()
+void MockUInput::removeTouchpad()
 {
-    if (!m_mouseCreated) {
-        return;
+    if (m_touchpadCreated) {
+        m_touchpadCreated = false;
+        Q_EMIT touchpadRemoved();
     }
-    qDebug() << "Virtual uinput mouse device removed.";
-    m_mouseCreated = false;
-    Q_EMIT mouseRemoved();
 }
 
-void MockUInput::moveMouse(int dx, int dy)
+void MockUInput::updateTouchpad(const QVariantList &touchPoints)
 {
-    Q_EMIT mouseMoved(dx, dy);
-}
-
-void MockUInput::pressMouse(Button button)
-{
-    Q_EMIT mousePressed(button);
-}
-
-void MockUInput::releaseMouse(Button button)
-{
-    Q_EMIT mouseReleased(button);
-}
-
-void MockUInput::scrollMouse(int dh, int dv)
-{
-    Q_EMIT mouseScrolled(dh, dv);
+    if (m_touchpadCreated) {
+        Q_EMIT touchpadUpdated(touchPoints);
+    }
 }

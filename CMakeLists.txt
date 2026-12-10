@@ -100,6 +100,7 @@ pkg_check_modules(LOMIRIGESTURES REQUIRED LomiriGestures)
 pkg_check_modules(DEVICEINFO REQUIRED deviceinfo)
 pkg_check_modules(LOMIRISCHEMA REQUIRED lomiri-schemas>=0.1.13)
 pkg_check_modules(LIBLIGHTDM REQUIRED liblightdm-qt5-3)
+pkg_check_modules(LIBEVDEV REQUIRED libevdev)
 
 pkg_check_modules(QTMIRSERVER REQUIRED qt5mir2server>=0.6.0)
 pkg_check_modules(MIRAL REQUIRED miral>=3.0)

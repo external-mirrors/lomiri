@@ -19,43 +19,42 @@
 #define UINPUT_H
 
 #include <QObject>
-#include <QFile>
+#include <QVariantList>
 
-#include <linux/uinput.h>
-
+#include <array>
+#include <cstdint>
+#include <libevdev/libevdev-uinput.h>
 
 class UInput : public QObject
 {
     Q_OBJECT
 
 public:
-    enum Button {
-        ButtonLeft,
-        ButtonRight,
-        ButtonMiddle
-    };
-    Q_ENUM(Button)
-
     explicit UInput(QObject *parent = nullptr);
     ~UInput();
 
-    Q_INVOKABLE void createMouse();
-    Q_INVOKABLE void removeMouse();
+    Q_INVOKABLE void createTouchpad(qreal width, qreal height, qreal pixelsPerMm);
+    Q_INVOKABLE void removeTouchpad();
+    Q_INVOKABLE void updateTouchpad(const QVariantList &touchPoints);
 
-    Q_INVOKABLE void moveMouse(int dx, int dy);
-    Q_INVOKABLE void pressMouse(Button button);
-    Q_INVOKABLE void releaseMouse(Button button);
-    Q_INVOKABLE void scrollMouse(int dh, int dv);
+    // Uinput allows reporting a "quint-tap" (I dare you!),
+    // so that's where we'll set the limit.
+    static const int maxTouchPoints = 5;
+    // This needs to be an int, so make the virtual touchpad density
+    // independent of screen density to reduce rounding errors.
+    static const int unitsPerMm = 40;
 
 private:
-    void injectMouse(Button button, int down);
+    static libevdev_uinput *createDevice(int maxX, int maxY);
+    void writeEvent(int type, int code, int value);
 
-private:
-    QFile m_uinput;
-    uinput_user_dev m_uinput_mouse_dev;
-    QByteArray m_devName;
-
-    bool m_mouseCreated = false;
+    libevdev_uinput *m_device = nullptr;
+    qreal m_unitsPerPixel = 1;
+    int m_maxX = 0;
+    int m_maxY = 0;
+    int m_fingerCount = 0;
+    std::uint16_t m_nextTrackingId = 0;
+    std::array<int, maxTouchPoints> m_trackingIds;
 };
 
 #endif // UINPUT_H

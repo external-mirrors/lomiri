@@ -16,176 +16,179 @@
 
 #include "uinput.h"
 
-#include <QFile>
 #include <QDebug>
-#include <QDateTime>
+#include <QVariantMap>
 
-#include <unistd.h>
-#include <time.h>
+#include <cstring>
+#include <libevdev/libevdev-uinput.h>
+#include <libevdev/libevdev.h>
+#include <limits>
+#include <utility>
 
 UInput::UInput(QObject *parent) :
     QObject(parent)
 {
-    m_devName = QByteArrayLiteral("lomiri-simulated-mouse");
-    m_uinput.setFileName(QStringLiteral("/dev/uinput"));
-
-    memset(&m_uinput_mouse_dev, 0, sizeof(m_uinput_mouse_dev));
-    m_uinput_mouse_dev.id.bustype = BUS_USB;
-    m_uinput_mouse_dev.id.version = 1;
-    strncpy(m_uinput_mouse_dev.name, m_devName.constData(), m_devName.length());
 }
 
 UInput::~UInput()
 {
-    if (m_mouseCreated) {
-        removeMouse();
-    }
+    removeTouchpad();
 }
 
-void UInput::createMouse()
+void UInput::createTouchpad(qreal width, qreal height, qreal pixelsPerMm)
 {
-    if (m_mouseCreated) {
-        qDebug() << "Already have a virtual device. Not creating another one.";
+    if (width <= 0 || height <= 0) {
+        return;
+    }
+    if (pixelsPerMm <= 0) {
+        // If we don't have a proper screen density (from an EDID),
+        // assume roughly a non-high-res phone screen.
+        pixelsPerMm = 10;
+        qWarning() << "Virtual touchpad didn't get a usable screen density value";
+    }
+
+    const qreal unitsPerPixel = unitsPerMm / pixelsPerMm;
+    const int maxX = qRound(width * unitsPerPixel);
+    const int maxY = qRound(height * unitsPerPixel);
+
+    libevdev_uinput *device = createDevice(maxX, maxY);
+    if (!device) {
         return;
     }
 
-    if (!m_uinput.isOpen() && !m_uinput.open(QFile::WriteOnly)) {
-        return;
+    // createTouchpad() is also used for recreating the touchpad with new
+    // dimensions, so if we created a virtual touchpad before, remove it.
+    // Do that after creating the new one because Lomiri monitors the number
+    // of input devices to set desktop/staged mode.
+    removeTouchpad();
+
+    m_device = device;
+    m_unitsPerPixel = unitsPerPixel;
+    m_maxX = maxX;
+    m_maxY = maxY;
+    m_fingerCount = 0;
+    m_nextTrackingId = 0;
+    m_trackingIds.fill(-1);
+    qDebug() << "Virtual touchpad created:" << libevdev_uinput_get_devnode(device)
+             << width << "x" << height << "px," << pixelsPerMm << "px/mm";
+}
+
+libevdev_uinput *UInput::createDevice(int maxX, int maxY)
+{
+    // Based on libinput's litest-device-generic-usb-touchpad.c
+    libevdev *dev = libevdev_new();
+    libevdev_set_name(dev, "lomiri-virtual-touchpad");
+    libevdev_set_id_bustype(dev, BUS_USB);
+    libevdev_set_id_version(dev, 1);
+    libevdev_enable_property(dev, INPUT_PROP_POINTER);
+    libevdev_enable_event_code(dev, EV_KEY, BTN_TOUCH, nullptr);
+    libevdev_enable_event_code(dev, EV_KEY, BTN_TOOL_FINGER, nullptr);
+    libevdev_enable_event_code(dev, EV_KEY, BTN_TOOL_DOUBLETAP, nullptr);
+    libevdev_enable_event_code(dev, EV_KEY, BTN_TOOL_TRIPLETAP, nullptr);
+    libevdev_enable_event_code(dev, EV_KEY, BTN_TOOL_QUADTAP, nullptr);
+    libevdev_enable_event_code(dev, EV_KEY, BTN_TOOL_QUINTTAP, nullptr);
+
+    // Configure range/resolution for the values we care about
+    const std::pair<int, input_absinfo> axes[] = {
+        // value, minimum, maximum, fuzz, flat, resolution
+        {ABS_X, {0, 0, maxX, 0, 0, unitsPerMm}},
+        {ABS_Y, {0, 0, maxY, 0, 0, unitsPerMm}},
+        {ABS_MT_SLOT, {0, 0, maxTouchPoints - 1, 0, 0, 0}},
+        {ABS_MT_POSITION_X, {0, 0, maxX, 0, 0, unitsPerMm}},
+        {ABS_MT_POSITION_Y, {0, 0, maxY, 0, 0, unitsPerMm}},
+        {ABS_MT_TRACKING_ID, {0, 0, std::numeric_limits<std::uint16_t>::max(), 0, 0, 0}},
+    };
+    for (const auto &[code, absinfo] : axes) {
+        libevdev_enable_event_code(dev, EV_ABS, code, &absinfo);
     }
 
-    ioctl(m_uinput.handle(), UI_SET_EVBIT, EV_REL);
-    ioctl(m_uinput.handle(), UI_SET_RELBIT, REL_X);
-    ioctl(m_uinput.handle(), UI_SET_RELBIT, REL_Y);
-    ioctl(m_uinput.handle(), UI_SET_RELBIT, REL_HWHEEL);
-    ioctl(m_uinput.handle(), UI_SET_RELBIT, REL_WHEEL);
-
-    ioctl(m_uinput.handle(), UI_SET_EVBIT, EV_KEY);
-    ioctl(m_uinput.handle(), UI_SET_KEYBIT, BTN_MOUSE);
-    ioctl(m_uinput.handle(), UI_SET_KEYBIT, BTN_LEFT);
-    ioctl(m_uinput.handle(), UI_SET_KEYBIT, BTN_MIDDLE);
-    ioctl(m_uinput.handle(), UI_SET_KEYBIT, BTN_RIGHT);
-    ioctl(m_uinput.handle(), UI_SET_KEYBIT, BTN_FORWARD);
-    ioctl(m_uinput.handle(), UI_SET_KEYBIT, BTN_BACK);
-
-    ioctl(m_uinput.handle(), UI_SET_EVBIT, EV_SYN);
-
-    int len = write(m_uinput.handle(), &m_uinput_mouse_dev, sizeof(m_uinput_mouse_dev));
-    if (len <= 0) {
-        qWarning() << "Failed to write to uinput. Cannot create virtual uinput mouse.";
-        return;
-    }
-
-    int err = ioctl(m_uinput.handle(), UI_DEV_CREATE);
+    libevdev_uinput *device = nullptr;
+    const int err = libevdev_uinput_create_from_device(dev, LIBEVDEV_UINPUT_OPEN_MANAGED, &device);
+    libevdev_free(dev);
     if (err != 0) {
-        qWarning() << "Cannot create virtual uinput device. Create ioctl failed:" << err;
-        return;
+        qWarning() << "Virtual touchpad failed to create uinput device:" << strerror(-err);
+        return nullptr;
     }
-    m_mouseCreated = true;
-    qDebug() << "Virtual uinput mouse device created.";
+    return device;
 }
 
-void UInput::removeMouse()
+void UInput::removeTouchpad()
 {
-    if (!m_mouseCreated) {
+    if (m_device) {
+        libevdev_uinput_destroy(m_device);
+        m_device = nullptr;
+    }
+}
+
+void UInput::updateTouchpad(const QVariantList &touchPoints)
+{
+    if (!m_device) {
         return;
     }
 
-    if (!m_uinput.isOpen() && !m_uinput.open(QFile::WriteOnly)) {
-        qWarning() << "cannot open uinput... ";
-        return;
+    int fingerCount = 0;
+    for (int i = 0; i < maxTouchPoints; ++i) {
+        const QVariantMap point = touchPoints[i].toMap();
+        writeEvent(EV_ABS, ABS_MT_SLOT, i);
+
+        if (!point.value(QStringLiteral("pressed")).toBool()) {
+            if (m_trackingIds[i] >= 0) {
+                // This finger stopped touching
+                writeEvent(EV_ABS, ABS_MT_TRACKING_ID, -1);
+                m_trackingIds[i] = -1;
+            }
+            continue;
+        }
+
+        if (m_trackingIds[i] < 0) {
+            // The finger just started touching and gets a new id
+            m_trackingIds[i] = m_nextTrackingId++;
+            writeEvent(EV_ABS, ABS_MT_TRACKING_ID, m_trackingIds[i]);
+        }
+
+        // Update the position in touchpad units
+        const int x = qBound(0, qRound(point.value(QStringLiteral("x")).toReal() * m_unitsPerPixel), m_maxX);
+        const int y = qBound(0, qRound(point.value(QStringLiteral("y")).toReal() * m_unitsPerPixel), m_maxY);
+
+        writeEvent(EV_ABS, ABS_MT_POSITION_X, x);
+        writeEvent(EV_ABS, ABS_MT_POSITION_Y, y);
+
+        // Update the legacy position fields for the first finger
+        if (fingerCount == 0) {
+            writeEvent(EV_ABS, ABS_X, x);
+            writeEvent(EV_ABS, ABS_Y, y);
+        }
+        ++fingerCount;
     }
 
-    int err = ioctl(m_uinput.handle(), UI_DEV_DESTROY);
+    const int fingers[] = {BTN_TOOL_FINGER, BTN_TOOL_DOUBLETAP, BTN_TOOL_TRIPLETAP, BTN_TOOL_QUADTAP, BTN_TOOL_QUINTTAP};
+    if (fingerCount != m_fingerCount) {
+        if (fingerCount && !m_fingerCount) {
+            // Started touching the touchpad
+            writeEvent(EV_KEY, BTN_TOUCH, 1);
+        }
+        if (!fingerCount && m_fingerCount) {
+            // Stopped touching the touchpad
+            writeEvent(EV_KEY, BTN_TOUCH, 0);
+        }
+        if (m_fingerCount > 0) {
+            // No longer having m_fingerCount fingers down
+            writeEvent(EV_KEY, fingers[m_fingerCount - 1], 0);
+        }
+        if (fingerCount > 0) {
+            // Now having fingerCount fingers down
+            writeEvent(EV_KEY, fingers[fingerCount - 1], 1);
+        }
+        m_fingerCount = fingerCount;
+    }
+
+    writeEvent(EV_SYN, SYN_REPORT, 0);
+}
+
+void UInput::writeEvent(int type, int code, int value)
+{
+    const int err = libevdev_uinput_write_event(m_device, type, code, value);
     if (err != 0) {
-        qWarning() << "Failed to destroy virtual uinput device. Destroy ioctl failed:" << err;
-    } else {
-        qDebug() << "Virtual uinput mouse device removed.";
+        qWarning() << "Virtual touchpad failed to write uinput event:" << strerror(-err);
     }
-    m_uinput.close();
-    m_mouseCreated = false;
-}
-
-void UInput::moveMouse(int dx, int dy)
-{
-    struct input_event event;
-    struct timespec time;
-    memset(&event, 0, sizeof(event));
-    clock_gettime(CLOCK_MONOTONIC, &time);
-    event.input_event_sec = time.tv_sec;
-    event.input_event_usec = time.tv_nsec / 1000;
-    event.type = EV_REL;
-    event.code = REL_X;
-    event.value = dx;
-    write(m_uinput.handle(), &event, sizeof(event));
-
-    event.code = REL_Y;
-    event.value = dy;
-    write(m_uinput.handle(), &event, sizeof(event));
-
-    event.type = EV_SYN;
-    event.code = SYN_REPORT;
-    event.value = 0;
-    write(m_uinput.handle(), &event, sizeof(event));
-}
-
-void UInput::pressMouse(Button button)
-{
-    injectMouse(button, 1);
-}
-
-void UInput::releaseMouse(Button button)
-{
-    injectMouse(button, 0);
-}
-
-void UInput::scrollMouse(int dh, int dv)
-{
-    struct input_event event;
-    struct timespec time;
-    memset(&event, 0, sizeof(event));
-    clock_gettime(CLOCK_MONOTONIC, &time);
-    event.input_event_sec = time.tv_sec;
-    event.input_event_usec = time.tv_nsec / 1000;
-    event.type = EV_REL;
-    event.code = REL_HWHEEL;
-    event.value = dh;
-    write(m_uinput.handle(), &event, sizeof(event));
-
-    event.code = REL_WHEEL;
-    event.value = dv;
-    write(m_uinput.handle(), &event, sizeof(event));
-
-    event.type = EV_SYN;
-    event.code = SYN_REPORT;
-    event.value = 0;
-    write(m_uinput.handle(), &event, sizeof(event));
-}
-
-void UInput::injectMouse(Button button, int down)
-{
-    struct input_event event;
-    struct timespec time;
-    memset(&event, 0, sizeof(event));
-    clock_gettime(CLOCK_MONOTONIC, &time);
-    event.input_event_sec = time.tv_sec;
-    event.input_event_usec = time.tv_nsec / 1000;
-    event.type = EV_KEY;
-    switch (button) {
-    case ButtonLeft:
-        event.code = BTN_LEFT;
-        break;
-    case ButtonRight:
-        event.code = BTN_RIGHT;
-        break;
-    case ButtonMiddle:
-        event.code = BTN_MIDDLE;
-        break;
-    }
-    event.value = down;
-    write(m_uinput.handle(), &event, sizeof(event));
-
-    event.type = EV_SYN;
-    event.code = SYN_REPORT;
-    event.value = 0;
-    write(m_uinput.handle(), &event, sizeof(event));
 }
