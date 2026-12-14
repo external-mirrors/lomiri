@@ -174,6 +174,17 @@ StyledItem {
     // For autopilot consumption
     readonly property string focusedApplicationId: ApplicationManager.focusedApplicationId
 
+    // WORKAROUND
+    // This is used to determine whether to forward the volume keys to the app
+    // instead of using them to control the audio volume. Could possibly be
+    // replaced with keyboard-shortcuts-inhibit-unstable-v1 (once Mir supports it).
+    function isCameraAppFocused() {
+        if (greeter && greeter.active)
+            return false;
+        return focusedApplicationId == "camera.ubports_camera"
+            || focusedApplicationId == "lomiri-camera-app"
+    }
+
     // Note when greeter is waiting on PAM, so that we can disable edges until
     // we know which user data to show and whether the session is locked.
     readonly property bool waitingOnGreeter: greeter && greeter.waiting
@@ -292,6 +303,8 @@ StyledItem {
     PhysicalKeysMapper {
         id: physicalKeysMapper
         objectName: "physicalKeysMapper"
+
+        isCameraAppFocused: shell.isCameraAppFocused()
 
         onPowerKeyLongPressed: dialogs.showPowerDialog();
         onVolumeDownTriggered: volumeControl.volumeDown();
