@@ -45,7 +45,8 @@ Item {
     readonly property bool superPressed: d.superPressed
     readonly property bool superTabPressed: d.superTabPressed
 
-    property int powerKeyLongPressTime: 2000
+    // Keep in sync with power_button_long_press_timeout in repowerd
+    property int powerKeyLongPressTime: 600
 
     // If the camera app is active, use the volume keys as trigger instead
     property bool isCameraAppFocused: false
