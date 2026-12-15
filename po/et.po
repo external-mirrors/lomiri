@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: unity8\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 11:37+0000\n"
-"PO-Revision-Date: 2026-10-01 17:51+0000\n"
+"PO-Revision-Date: 2026-12-16 13:41+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/lomiri/lomiri/"
 "et/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Launchpad-Export-Date: 2017-04-07 06:30+0000\n"
 
 #: data/lomiri.desktop.in:3 qml/Components/KeyboardShortcutsOverlay.qml:55
@@ -711,19 +711,16 @@ msgstr "Edasi"
 
 #: qml/Wizard/Pages/10-welcome-update.qml:101
 #: qml/Wizard/Pages/80-finished.qml:95
-#, fuzzy
-#| msgid "Welcome to %1"
 msgid "Welcome to Lomiri"
-msgstr "Tere tulemast, see on %1"
+msgstr "Tere tulemast, see on Lomiri"
 
 #. TRANSLATORS: %1 is the detected distro name and version
 #. TRANSLATORS: %1 is the detected distro name
 #: qml/Wizard/Pages/10-welcome-update.qml:104
 #: qml/Wizard/Pages/80-finished.qml:98
-#, fuzzy, qt-format
-#| msgid "Welcome to %1"
+#, qt-format
 msgid "Welcome to Lomiri on %1"
-msgstr "Tere tulemast, see on %1"
+msgstr "Tere tulemast, see on Lomiri ja operatsioonisüsteemiks on %1"
 
 #. TRANSLATORS: %1 is the set distro name and version
 #. TRANSLATORS: %1 is the set distro name
@@ -734,27 +731,25 @@ msgid "Welcome to %1"
 msgstr "Tere tulemast, see on %1"
 
 #: qml/Wizard/Pages/10-welcome-update.qml:122
-#, fuzzy
-#| msgid "We will make sure your device is ready to use %1 %2"
 msgid "We will make sure your device is ready to use Lomiri"
 msgstr ""
-"Me hoolitseme selle eest, et sinu nutiseade oleks valmis kasutama: %1 %2"
+"Me hoolitseme selle eest, et sinu nutiseade oleks valmis Lomirit kasutama"
 
 #. TRANSLATORS: %1 is the detected distro name and version
 #: qml/Wizard/Pages/10-welcome-update.qml:125
-#, fuzzy, qt-format
-#| msgid "We will make sure your device is ready to use %1 %2"
+#, qt-format
 msgid "We will make sure your device is ready to use Lomiri on %1"
 msgstr ""
-"Me hoolitseme selle eest, et sinu nutiseade oleks valmis kasutama: %1 %2"
+"Me hoolitseme selle eest, et sinu nutiseade oleks valmis kasutama Lomirit, "
+"kui operatsioonisüsteem on %1"
 
 #. TRANSLATORS: %1 is the set distro name and version
 #: qml/Wizard/Pages/10-welcome-update.qml:128
-#, fuzzy, qt-format
-#| msgid "We will make sure your device is ready to use %1 %2"
+#, qt-format
 msgid "We will make sure your device is ready to use %1"
 msgstr ""
-"Me hoolitseme selle eest, et sinu nutiseade oleks valmis kasutama: %1 %2"
+"Me hoolitseme selle eest, et sinu nutiseade oleks valmis kasutama "
+"operatsioonisüsteemi: %1"
 
 #: qml/Wizard/Pages/11-changelog.qml:28
 msgid "What's new"
