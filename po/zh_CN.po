@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unity\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-24 18:23+0000\n"
+"POT-Creation-Date: 2026-12-15 11:37+0000\n"
 "PO-Revision-Date: 2025-07-17 00:37+0000\n"
 "Last-Translator: \"Alioc.\" <hit.177411245@gmail.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -35,14 +35,6 @@ msgstr "Lomiri 欢迎程序"
 #: data/lomiri-greeter.desktop.in:4
 msgid "The converged Lomiri shell's Greeter"
 msgstr "聚合 Lomiri Shell 的欢迎程序"
-
-#: data/indicators-client.desktop.in:3
-msgid "Indicators Client"
-msgstr "指示器客户端"
-
-#: data/indicators-client.desktop.in:4
-msgid "Application for testing the Indicators system"
-msgstr "用于测试指示器系统的应用程序"
 
 #: plugins/LightDM/Greeter.cpp:199
 msgid "Password: "
@@ -132,12 +124,6 @@ msgstr "TV"
 #: plugins/WindowManager/Screen.cpp:187
 msgid "Virtual"
 msgstr "虚拟"
-
-#: plugins/Wizard/System.cpp:216
-#, fuzzy, qt-format
-#| msgid "Lomiri"
-msgid "Lomiri on %1"
-msgstr "Lomiri"
 
 #: qml/Components/Dialogs.qml:188
 msgctxt "Title: Lock/Log out dialog"
@@ -684,7 +670,7 @@ msgstr "返回"
 msgid "Drag using 3 fingers any application from one window to the other"
 msgstr "使用三指将任何应用从一个窗口拖拽至另一个"
 
-#: qml/Stage/Stage.qml:994
+#: qml/Stage/Stage.qml:995
 msgid "No running apps"
 msgstr "没有正在运行的应用"
 
@@ -718,7 +704,7 @@ msgid "Language"
 msgstr "语言"
 
 #: qml/Wizard/Pages/10-welcome.qml:184
-#: qml/Wizard/Pages/10-welcome-update.qml:136
+#: qml/Wizard/Pages/10-welcome-update.qml:149
 #: qml/Wizard/Pages/11-changelog.qml:74 qml/Wizard/Pages/20-keyboard.qml:152
 #: qml/Wizard/Pages/30-wifi.qml:212 qml/Wizard/Pages/50-timezone.qml:270
 #: qml/Wizard/Pages/60-account.qml:72 qml/Wizard/Pages/70-passwd-type.qml:146
@@ -727,16 +713,48 @@ msgstr "语言"
 msgid "Next"
 msgstr "下一步"
 
-#. TRANSLATORS: %1 contains the distro name, %2 the version
-#: qml/Wizard/Pages/10-welcome-update.qml:98
-#, qt-format
-msgid "Welcome to %1 %2"
-msgstr "欢迎使用 %1 %2"
+#: qml/Wizard/Pages/10-welcome-update.qml:101
+#: qml/Wizard/Pages/80-finished.qml:95
+#, fuzzy
+#| msgid "Welcome to "
+msgid "Welcome to Lomiri"
+msgstr "欢迎使用 "
 
-#. TRANSLATORS: %1 contains the distro name, %2 the version
-#: qml/Wizard/Pages/10-welcome-update.qml:115
+#. TRANSLATORS: %1 is the detected distro name and version
+#. TRANSLATORS: %1 is the detected distro name
+#: qml/Wizard/Pages/10-welcome-update.qml:104
+#: qml/Wizard/Pages/80-finished.qml:98
+#, fuzzy, qt-format
+#| msgid "Welcome to "
+msgid "Welcome to Lomiri on %1"
+msgstr "欢迎使用 "
+
+#. TRANSLATORS: %1 is the set distro name and version
+#. TRANSLATORS: %1 is the set distro name
+#: qml/Wizard/Pages/10-welcome-update.qml:106
+#: qml/Wizard/Pages/80-finished.qml:100
 #, qt-format
-msgid "We will make sure your device is ready to use %1 %2"
+msgid "Welcome to %1"
+msgstr "欢迎使用 %1"
+
+#: qml/Wizard/Pages/10-welcome-update.qml:122
+#, fuzzy
+#| msgid "We will make sure your device is ready to use %1 %2"
+msgid "We will make sure your device is ready to use Lomiri"
+msgstr "我们将使您的设备准备好使用 %1 %2"
+
+#. TRANSLATORS: %1 is the detected distro name and version
+#: qml/Wizard/Pages/10-welcome-update.qml:125
+#, fuzzy, qt-format
+#| msgid "We will make sure your device is ready to use %1 %2"
+msgid "We will make sure your device is ready to use Lomiri on %1"
+msgstr "我们将使您的设备准备好使用 %1 %2"
+
+#. TRANSLATORS: %1 is the set distro name and version
+#: qml/Wizard/Pages/10-welcome-update.qml:128
+#, fuzzy, qt-format
+#| msgid "We will make sure your device is ready to use %1 %2"
+msgid "We will make sure your device is ready to use %1"
 msgstr "我们将使您的设备准备好使用 %1 %2"
 
 #: qml/Wizard/Pages/11-changelog.qml:28
@@ -849,21 +867,15 @@ msgstr "安装并重新启动"
 msgid "Welcome Back"
 msgstr "欢迎回来"
 
-#. TRANSLATORS: %1 contains the distro name
-#: qml/Wizard/Pages/80-finished.qml:95
-#, qt-format
-msgid "Welcome to %1"
-msgstr "欢迎使用 %1"
-
-#: qml/Wizard/Pages/80-finished.qml:111
+#: qml/Wizard/Pages/80-finished.qml:116
 msgid "You are ready to use your device now"
 msgstr "现在可以使用您的设备了"
 
-#: qml/Wizard/Pages/80-finished.qml:131
+#: qml/Wizard/Pages/80-finished.qml:136
 msgid "Continue"
 msgstr "下一步"
 
-#: qml/Wizard/Pages/80-finished.qml:131
+#: qml/Wizard/Pages/80-finished.qml:136
 msgid "Get Started"
 msgstr "入门"
 
@@ -978,13 +990,23 @@ msgstr "密码强度：较弱"
 msgid "Very weak password"
 msgstr "密码强度：非常弱"
 
+#~ msgid "Indicators Client"
+#~ msgstr "指示器客户端"
+
+#~ msgid "Application for testing the Indicators system"
+#~ msgstr "用于测试指示器系统的应用程序"
+
+#, fuzzy, qt-format
+#~| msgid "Lomiri"
+#~ msgid "Lomiri on %1"
+#~ msgstr "Lomiri"
+
+#, qt-format
+#~ msgid "Welcome to %1 %2"
+#~ msgstr "欢迎使用 %1 %2"
+
 #~ msgid "NoDisplay=false"
 #~ msgstr "NoDisplay=false"
-
-#, fuzzy
-#~| msgid "Welcome to "
-#~ msgid "Welcome to Lomiri"
-#~ msgstr "欢迎使用 "
 
 #, qt-format
 #~ msgid "%1:%2:%3"

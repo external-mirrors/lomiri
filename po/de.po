@@ -7,11 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unity\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-24 18:23+0000\n"
+"POT-Creation-Date: 2026-12-15 11:37+0000\n"
 "PO-Revision-Date: 2026-11-25 12:27+0000\n"
 "Last-Translator: Daniel Frost <danfro@users.noreply.hosted.weblate.org>\n"
-"Language-Team: German <https://hosted.weblate.org/projects/lomiri/lomiri/de/>"
-"\n"
+"Language-Team: German <https://hosted.weblate.org/projects/lomiri/lomiri/de/"
+">\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -35,14 +35,6 @@ msgstr "Lomiri Greeter"
 #: data/lomiri-greeter.desktop.in:4
 msgid "The converged Lomiri shell's Greeter"
 msgstr "Der Anmeldebildschirm der konvergenten Lomiri Arbeitsumgebung"
-
-#: data/indicators-client.desktop.in:3
-msgid "Indicators Client"
-msgstr "Indicators Client"
-
-#: data/indicators-client.desktop.in:4
-msgid "Application for testing the Indicators system"
-msgstr "Testanwendung für das Indicators-System"
 
 #: plugins/LightDM/Greeter.cpp:199
 msgid "Password: "
@@ -132,11 +124,6 @@ msgstr "TV"
 #: plugins/WindowManager/Screen.cpp:187
 msgid "Virtual"
 msgstr "Virtuell"
-
-#: plugins/Wizard/System.cpp:216
-#, qt-format
-msgid "Lomiri on %1"
-msgstr "Lomiri auf %1"
 
 #: qml/Components/Dialogs.qml:188
 msgctxt "Title: Lock/Log out dialog"
@@ -680,7 +667,7 @@ msgstr "Zurück"
 msgid "Drag using 3 fingers any application from one window to the other"
 msgstr "Eine Anwendung mit 3 Fingern von einem Fenster zum anderen ziehen"
 
-#: qml/Stage/Stage.qml:994
+#: qml/Stage/Stage.qml:995
 msgid "No running apps"
 msgstr "Keine laufenden Anwendungen"
 
@@ -719,7 +706,7 @@ msgid "Language"
 msgstr "Sprache"
 
 #: qml/Wizard/Pages/10-welcome.qml:184
-#: qml/Wizard/Pages/10-welcome-update.qml:136
+#: qml/Wizard/Pages/10-welcome-update.qml:149
 #: qml/Wizard/Pages/11-changelog.qml:74 qml/Wizard/Pages/20-keyboard.qml:152
 #: qml/Wizard/Pages/30-wifi.qml:212 qml/Wizard/Pages/50-timezone.qml:270
 #: qml/Wizard/Pages/60-account.qml:72 qml/Wizard/Pages/70-passwd-type.qml:146
@@ -728,16 +715,48 @@ msgstr "Sprache"
 msgid "Next"
 msgstr "Weiter"
 
-#. TRANSLATORS: %1 contains the distro name, %2 the version
-#: qml/Wizard/Pages/10-welcome-update.qml:98
-#, qt-format
-msgid "Welcome to %1 %2"
-msgstr "Willkommen bei %1 %2"
+#: qml/Wizard/Pages/10-welcome-update.qml:101
+#: qml/Wizard/Pages/80-finished.qml:95
+msgid "Welcome to Lomiri"
+msgstr "Willkommen bei Lomiri"
 
-#. TRANSLATORS: %1 contains the distro name, %2 the version
-#: qml/Wizard/Pages/10-welcome-update.qml:115
+#. TRANSLATORS: %1 is the detected distro name and version
+#. TRANSLATORS: %1 is the detected distro name
+#: qml/Wizard/Pages/10-welcome-update.qml:104
+#: qml/Wizard/Pages/80-finished.qml:98
+#, fuzzy, qt-format
+#| msgid "Welcome to Lomiri"
+msgid "Welcome to Lomiri on %1"
+msgstr "Willkommen bei Lomiri"
+
+#. TRANSLATORS: %1 is the set distro name and version
+#. TRANSLATORS: %1 is the set distro name
+#: qml/Wizard/Pages/10-welcome-update.qml:106
+#: qml/Wizard/Pages/80-finished.qml:100
 #, qt-format
-msgid "We will make sure your device is ready to use %1 %2"
+msgid "Welcome to %1"
+msgstr "Willkommen bei %1"
+
+#: qml/Wizard/Pages/10-welcome-update.qml:122
+#, fuzzy
+#| msgid "We will make sure your device is ready to use %1 %2"
+msgid "We will make sure your device is ready to use Lomiri"
+msgstr ""
+"Wir werden sicherstellen, dass Dein Gerät zur Nutzung von %1 %2 bereit ist"
+
+#. TRANSLATORS: %1 is the detected distro name and version
+#: qml/Wizard/Pages/10-welcome-update.qml:125
+#, fuzzy, qt-format
+#| msgid "We will make sure your device is ready to use %1 %2"
+msgid "We will make sure your device is ready to use Lomiri on %1"
+msgstr ""
+"Wir werden sicherstellen, dass Dein Gerät zur Nutzung von %1 %2 bereit ist"
+
+#. TRANSLATORS: %1 is the set distro name and version
+#: qml/Wizard/Pages/10-welcome-update.qml:128
+#, fuzzy, qt-format
+#| msgid "We will make sure your device is ready to use %1 %2"
+msgid "We will make sure your device is ready to use %1"
 msgstr ""
 "Wir werden sicherstellen, dass Dein Gerät zur Nutzung von %1 %2 bereit ist"
 
@@ -853,21 +872,15 @@ msgstr "Jetzt installieren und neu starten"
 msgid "Welcome Back"
 msgstr "Willkommen zurück"
 
-#. TRANSLATORS: %1 contains the distro name
-#: qml/Wizard/Pages/80-finished.qml:95
-#, qt-format
-msgid "Welcome to %1"
-msgstr "Willkommen bei %1"
-
-#: qml/Wizard/Pages/80-finished.qml:111
+#: qml/Wizard/Pages/80-finished.qml:116
 msgid "You are ready to use your device now"
 msgstr "Sie können Ihr Gerät nun verwenden"
 
-#: qml/Wizard/Pages/80-finished.qml:131
+#: qml/Wizard/Pages/80-finished.qml:136
 msgid "Continue"
 msgstr "Fortfahren"
 
-#: qml/Wizard/Pages/80-finished.qml:131
+#: qml/Wizard/Pages/80-finished.qml:136
 msgid "Get Started"
 msgstr "Erste Schritte"
 
@@ -983,14 +996,25 @@ msgstr "Schwaches Passwort"
 msgid "Very weak password"
 msgstr "Sehr schwaches Passwort"
 
+#~ msgid "Indicators Client"
+#~ msgstr "Indicators Client"
+
+#~ msgid "Application for testing the Indicators system"
+#~ msgstr "Testanwendung für das Indicators-System"
+
+#, qt-format
+#~ msgid "Lomiri on %1"
+#~ msgstr "Lomiri auf %1"
+
+#, qt-format
+#~ msgid "Welcome to %1 %2"
+#~ msgstr "Willkommen bei %1 %2"
+
 #~ msgid "NoDisplay=false"
 #~ msgstr "NoDisplay=false"
 
 #~ msgid "Welcome to version %1"
 #~ msgstr "Willkommen zu Version %1"
-
-#~ msgid "Welcome to Lomiri"
-#~ msgstr "Willkommen bei Lomiri"
 
 #, qt-format
 #~ msgid "%1:%2:%3"

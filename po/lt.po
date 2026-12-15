@@ -7,11 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unity8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-24 18:23+0000\n"
+"POT-Creation-Date: 2026-12-15 11:37+0000\n"
 "PO-Revision-Date: 2019-12-29 01:00+0000\n"
 "Last-Translator: Moo <moose@mail.ru>\n"
-"Language-Team: Lithuanian <https://translate.ubports.com/projects/unity8/"
-"unity8/lt/>\n"
+"Language-Team: Lithuanian <https://hosted.weblate.org/projects/lomiri/lomiri/"
+"lt/>\n"
 "Language: lt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -36,14 +36,6 @@ msgstr ""
 
 #: data/lomiri-greeter.desktop.in:4
 msgid "The converged Lomiri shell's Greeter"
-msgstr ""
-
-#: data/indicators-client.desktop.in:3
-msgid "Indicators Client"
-msgstr ""
-
-#: data/indicators-client.desktop.in:4
-msgid "Application for testing the Indicators system"
 msgstr ""
 
 #: plugins/LightDM/Greeter.cpp:199
@@ -134,13 +126,6 @@ msgstr ""
 #: plugins/WindowManager/Screen.cpp:187
 msgid "Virtual"
 msgstr ""
-
-#: plugins/Wizard/System.cpp:216
-#, fuzzy, qt-format
-#| msgctxt "version of the system update"
-#| msgid "Version %1"
-msgid "Lomiri on %1"
-msgstr "Versija %1"
 
 #: qml/Components/Dialogs.qml:188
 msgctxt "Title: Lock/Log out dialog"
@@ -703,7 +688,7 @@ msgstr "Atgal"
 msgid "Drag using 3 fingers any application from one window to the other"
 msgstr ""
 
-#: qml/Stage/Stage.qml:994
+#: qml/Stage/Stage.qml:995
 msgid "No running apps"
 msgstr ""
 
@@ -740,7 +725,7 @@ msgid "Language"
 msgstr "Kalba"
 
 #: qml/Wizard/Pages/10-welcome.qml:184
-#: qml/Wizard/Pages/10-welcome-update.qml:136
+#: qml/Wizard/Pages/10-welcome-update.qml:149
 #: qml/Wizard/Pages/11-changelog.qml:74 qml/Wizard/Pages/20-keyboard.qml:152
 #: qml/Wizard/Pages/30-wifi.qml:212 qml/Wizard/Pages/50-timezone.qml:270
 #: qml/Wizard/Pages/60-account.qml:72 qml/Wizard/Pages/70-passwd-type.qml:146
@@ -749,18 +734,49 @@ msgstr "Kalba"
 msgid "Next"
 msgstr "Kitas"
 
-#. TRANSLATORS: %1 contains the distro name, %2 the version
-#: qml/Wizard/Pages/10-welcome-update.qml:98
-#, fuzzy, qt-format
+#: qml/Wizard/Pages/10-welcome-update.qml:101
+#: qml/Wizard/Pages/80-finished.qml:95
+#, fuzzy
 #| msgid "Welcome to "
-msgid "Welcome to %1 %2"
+msgid "Welcome to Lomiri"
 msgstr "Sveiki atvykę į "
 
-#. TRANSLATORS: %1 contains the distro name, %2 the version
-#: qml/Wizard/Pages/10-welcome-update.qml:115
+#. TRANSLATORS: %1 is the detected distro name and version
+#. TRANSLATORS: %1 is the detected distro name
+#: qml/Wizard/Pages/10-welcome-update.qml:104
+#: qml/Wizard/Pages/80-finished.qml:98
+#, fuzzy, qt-format
+#| msgid "Welcome to "
+msgid "Welcome to Lomiri on %1"
+msgstr "Sveiki atvykę į "
+
+#. TRANSLATORS: %1 is the set distro name and version
+#. TRANSLATORS: %1 is the set distro name
+#: qml/Wizard/Pages/10-welcome-update.qml:106
+#: qml/Wizard/Pages/80-finished.qml:100
+#, fuzzy, qt-format
+#| msgid "Welcome to "
+msgid "Welcome to %1"
+msgstr "Sveiki atvykę į "
+
+#: qml/Wizard/Pages/10-welcome-update.qml:122
+#, fuzzy
+#| msgid "We will make sure your device is ready to use "
+msgid "We will make sure your device is ready to use Lomiri"
+msgstr "Mes įsitikinsime, kad jūsų įrenginys yra paruoštas naudoti "
+
+#. TRANSLATORS: %1 is the detected distro name and version
+#: qml/Wizard/Pages/10-welcome-update.qml:125
 #, fuzzy, qt-format
 #| msgid "We will make sure your device is ready to use "
-msgid "We will make sure your device is ready to use %1 %2"
+msgid "We will make sure your device is ready to use Lomiri on %1"
+msgstr "Mes įsitikinsime, kad jūsų įrenginys yra paruoštas naudoti "
+
+#. TRANSLATORS: %1 is the set distro name and version
+#: qml/Wizard/Pages/10-welcome-update.qml:128
+#, fuzzy, qt-format
+#| msgid "We will make sure your device is ready to use "
+msgid "We will make sure your device is ready to use %1"
 msgstr "Mes įsitikinsime, kad jūsų įrenginys yra paruoštas naudoti "
 
 #: qml/Wizard/Pages/11-changelog.qml:28
@@ -878,22 +894,15 @@ msgstr "Įdiegti ir paleisti iš naujo dabar"
 msgid "Welcome Back"
 msgstr "Sveiki sugrįžę"
 
-#. TRANSLATORS: %1 contains the distro name
-#: qml/Wizard/Pages/80-finished.qml:95
-#, fuzzy, qt-format
-#| msgid "Welcome to "
-msgid "Welcome to %1"
-msgstr "Sveiki atvykę į "
-
-#: qml/Wizard/Pages/80-finished.qml:111
+#: qml/Wizard/Pages/80-finished.qml:116
 msgid "You are ready to use your device now"
 msgstr "Dabar, esate pasiruošę naudotis savo įrenginiu"
 
-#: qml/Wizard/Pages/80-finished.qml:131
+#: qml/Wizard/Pages/80-finished.qml:136
 msgid "Continue"
 msgstr "Tęsti"
 
-#: qml/Wizard/Pages/80-finished.qml:131
+#: qml/Wizard/Pages/80-finished.qml:136
 msgid "Get Started"
 msgstr "Darbo pradžia"
 
@@ -1012,9 +1021,15 @@ msgstr "Silpnas slaptažodis"
 msgid "Very weak password"
 msgstr "Labai silpnas slaptažodis"
 
-#, fuzzy
+#, fuzzy, qt-format
+#~| msgctxt "version of the system update"
+#~| msgid "Version %1"
+#~ msgid "Lomiri on %1"
+#~ msgstr "Versija %1"
+
+#, fuzzy, qt-format
 #~| msgid "Welcome to "
-#~ msgid "Welcome to Lomiri"
+#~ msgid "Welcome to %1 %2"
 #~ msgstr "Sveiki atvykę į "
 
 #, qt-format
