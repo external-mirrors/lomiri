@@ -92,6 +92,10 @@ class AccountsService: public QObject
                 READ virtualTouchpadButtons
                 WRITE setVirtualTouchpadButtons // only available in mock
                 NOTIFY virtualTouchpadButtonsChanged)
+    Q_PROPERTY (bool virtualTouchpadOsk
+                READ virtualTouchpadOsk
+                WRITE setVirtualTouchpadOsk // only available in mock
+                NOTIFY virtualTouchpadOskChanged)
 
 public:
     enum PasswordDisplayHint {
@@ -139,6 +143,8 @@ public:
     void setKeymaps(const QStringList &keymaps);
     bool virtualTouchpadButtons() const;
     void setVirtualTouchpadButtons(bool virtualTouchpadButtons);
+    bool virtualTouchpadOsk() const;
+    void setVirtualTouchpadOsk(bool virtualTouchpadOsk);
 
 Q_SIGNALS:
     void userChanged();
@@ -159,6 +165,7 @@ Q_SIGNALS:
     void keymapsChanged();
     void pinCodePromptManagerChanged();
     void virtualTouchpadButtonsChanged();
+    void virtualTouchpadOskChanged();
 
 private:
     bool m_enableFingerprintIdentification;
@@ -179,4 +186,5 @@ private:
     QString m_pinCodePromptManager;
     uint m_pincodeLength;
     bool m_virtualTouchpadButtons;
+    bool m_virtualTouchpadOsk;
 };

@@ -35,7 +35,6 @@ Rectangle {
         property int internalGu: units.gu(1)
         settings: QtObject {
             property bool touchpadTutorialHasRun: true
-            property bool oskEnabled: true
         }
     }
 
@@ -121,7 +120,7 @@ Rectangle {
         }
 
         function test_tutorial() {
-            var oskButton = findChild(touchScreenPad, "oskButton");
+            var settingsButton = findChild(touchScreenPad, "settingsButton");
             var leftButton = findChild(touchScreenPad, "leftButton");
             var rightButton = findChild(touchScreenPad, "rightButton");
             var touchPad = findChild(touchScreenPad, "virtualTouchPad")
@@ -150,7 +149,7 @@ Rectangle {
             tryCompare(tutorial, "running", false, 60000)
 
             // Make sure after the tutorial, all the visible states are proper
-            tryCompare(oskButton, "visible", true)
+            tryCompare(settingsButton, "visible", true)
             tryCompare(leftButton, "visible", true)
             tryCompare(rightButton, "visible", true)
 

@@ -79,7 +79,6 @@ Item {
     property var settings: Settings {
         objectName: "virtualTouchPadSettings"
         property bool touchpadTutorialHasRun: false
-        property bool oskEnabled: true
     }
 
     MultiPointTouchArea {
@@ -196,15 +195,13 @@ Item {
     }
 
     AbstractButton {
-        id: oskButton
-        objectName: "oskButton"
+        id: settingsButton
+        objectName: "settingsButton"
         anchors { right: disconnectButton.left; top: parent.top; margins: internalGu * 2 }
         height: internalGu * 6
         width: height
 
-        onClicked: {
-            settings.oskEnabled = !settings.oskEnabled
-        }
+        onClicked: Qt.openUrlExternally("settings:///system/mouse")
 
         Rectangle {
             anchors.fill: parent
@@ -215,15 +212,15 @@ Item {
         Icon {
             anchors.fill: parent
             anchors.margins: internalGu * 1.5
-            name: "input-keyboard-symbolic"
-            color: settings.oskEnabled ? LomiriColors.porcelain : LomiriColors.red
+            name: "settings"
+            color: LomiriColors.porcelain
         }
     }
 
     AbstractButton {
         id: rotateButton
         objectName: "rotateButton"
-        anchors { right: oskButton.left; top: parent.top; margins: internalGu * 2 }
+        anchors { right: settingsButton.left; top: parent.top; margins: internalGu * 2 }
         height: internalGu * 6
         width: height
         visible: root.showRotateButton
@@ -247,7 +244,7 @@ Item {
     InputMethod {
         id: inputMethod
         // Don't resize when there is only one screen to avoid resize clashing with the InputMethod in the Shell.
-        enabled: root.oskEnabled && settings.oskEnabled && !tutorial.running
+        enabled: root.oskEnabled && AccountsService.virtualTouchpadOsk && !tutorial.running
         objectName: "inputMethod"
         anchors.fill: parent
     }
@@ -313,8 +310,8 @@ Item {
         id: tutorial
         objectName: "tutorialAnimation"
 
-        PropertyAction { targets: [leftButton, rightButton, oskButton]; property: "enabled"; value: false }
-        PropertyAction { targets: [leftButton, rightButton, oskButton, touchpadIcon]; property: "opacity"; value: 0 }
+        PropertyAction { targets: [leftButton, rightButton, settingsButton]; property: "enabled"; value: false }
+        PropertyAction { targets: [leftButton, rightButton, settingsButton, touchpadIcon]; property: "opacity"; value: 0 }
         PropertyAction { target: tutorialLabel; property: "text"; value: i18n.tr("Your device is now connected to an external display. Use this screen as a touch pad to interact with the pointer.") }
         LomiriNumberAnimation { targets: [tutorialLabel, tutorialImage]; property: "opacity"; to: 1; duration: LomiriAnimation.FastDuration }
         PropertyAction { target: tutorial; property: "paused"; value: true }
@@ -399,8 +396,8 @@ Item {
         PauseAnimation { duration: 2000 }
         LomiriNumberAnimation { target: tutorialLabel; property: "opacity"; to: 0; duration: LomiriAnimation.FastDuration }
 
-        LomiriNumberAnimation { targets: [oskButton, touchpadIcon]; property: "opacity"; to: 1 }
-        PropertyAction { targets: [leftButton, rightButton, oskButton]; property: "enabled"; value: true }
+        LomiriNumberAnimation { targets: [settingsButton, touchpadIcon]; property: "opacity"; to: 1 }
+        PropertyAction { targets: [leftButton, rightButton, settingsButton]; property: "enabled"; value: true }
 
         PropertyAction { target: settings; property: "touchpadTutorialHasRun"; value: true }
     }
