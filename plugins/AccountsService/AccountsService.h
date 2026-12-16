@@ -77,6 +77,7 @@ class AccountsService: public QObject
     Q_PROPERTY(QString realName READ realName WRITE setRealName NOTIFY realNameChanged)
     Q_PROPERTY(QString email READ email WRITE setEmail NOTIFY emailChanged)
     Q_PROPERTY(QStringList keymaps READ keymaps WRITE setKeymaps NOTIFY keymapsChanged)
+    Q_PROPERTY(bool virtualTouchpadButtons READ virtualTouchpadButtons NOTIFY virtualTouchpadButtonsChanged)
 
 public:
     enum PasswordDisplayHint {
@@ -114,6 +115,7 @@ public:
     void setEmail(const QString &email);
     QStringList keymaps() const;
     void setKeymaps(const QStringList &keymaps);
+    bool virtualTouchpadButtons() const;
 
 Q_SIGNALS:
     void userChanged();
@@ -133,6 +135,7 @@ Q_SIGNALS:
     void emailChanged();
     void keymapsChanged();
     void pinCodePromptManagerChanged();
+    void virtualTouchpadButtonsChanged();
 
 private Q_SLOTS:
     void onPropertiesChanged(const QString &user, const QString &interface, const QStringList &changed);
