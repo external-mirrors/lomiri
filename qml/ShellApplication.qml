@@ -24,6 +24,45 @@ Instantiator {
     id: root
     model: Screens
 
+    onObjectAdded: (index, newScreen) => {
+        console.log(newScreen.objectName + " added.");
+        if (index === 0)
+            return;
+
+        // Move windows to the external monitor on phone and tablet as
+        // otherwise they would stay on an unreachable internal screen.
+        let firstScreen = root.objectAt(0);
+        if (firstScreen == null)
+            return;
+
+        if (firstScreen.screen.formFactor == Mir.FormFactorPhone ||
+              firstScreen.screen.formFactor == Mir.FormFactorTablet) {
+            let target = newScreen.screen.currentWorkspace;
+            for (let i = firstScreen.screen.workspaces.count - 1; i >= 0; i--) {
+                let source = firstScreen.screen.workspaces.get(i);
+                WorkspaceManager.moveWorkspaceContentToWorkspace(target, source);
+            }
+        }
+    }
+
+    onObjectRemoved: (index, removedScreen) => {
+        console.log(removedScreen.objectName + " removed.")
+
+        if (index === 0 || root.count === 0)
+            return;
+
+        let firstScreen = root.objectAt(0);
+        let target = firstScreen.screen.workspaces.get(0);
+
+        for (let i = removedScreen.screen.workspaces.count - 1; i >= 0; i--) {
+            let source = removedScreen.screen.workspaces.get(i);
+            WorkspaceManager.moveWorkspaceContentToWorkspace(target, source);
+        }
+
+        // Cause a removal of the external monitor to re-activate the internal screen
+        firstScreen.screen.active = true;
+    }
+
     ShellScreen {
         id: window
         objectName: "screen"+index

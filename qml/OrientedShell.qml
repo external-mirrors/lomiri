@@ -202,15 +202,6 @@ Item {
         oskSettings.disableHeight = !shell.oskEnabled || shell.usageScenario == "desktop"
     }
 
-    Component.onDestruction: {
-        const from_workspaces = root.screen.workspaces;
-        const from_workspaces_size = from_workspaces.count;
-        for (var i = 0; i < from_workspaces_size; i++) {
-            const from = from_workspaces.get(i);
-            WorkspaceManager.destroyWorkspace(from);
-        }
-    }
-
     // we must rotate to a supported orientation regardless of shell's preference
     property bool orientationChangesEnabled:
         (shell.orientation & supportedOrientations) === 0 ? true
