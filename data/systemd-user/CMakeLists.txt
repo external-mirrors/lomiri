@@ -10,8 +10,6 @@ if (${SYSTEMD_FOUND})
         pkg_get_variable(SYSTEMD_USER_UNIT_DIR systemd systemd_user_unit_dir)
     endif()
 
-    # lomiri-<MODE>.service
-
     set(MODES full-greeter full-shell shell)
 
     foreach(MODE ${MODES})
@@ -27,18 +25,9 @@ if (${SYSTEMD_FOUND})
         )
     endforeach()
 
-    # lomiri-indicators.target
-
     install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/lomiri-indicators.target" DESTINATION "${SYSTEMD_USER_UNIT_DIR}")
-
-    # lomiri-greeter.target
-
     install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/lomiri-greeter.target" DESTINATION "${SYSTEMD_USER_UNIT_DIR}")
-
-    # lomiri-greeter@.path
-
     install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/lomiri-greeter@.path" DESTINATION "${SYSTEMD_USER_UNIT_DIR}")
-
 endif()
 
 # lomiri-systemd-wrapper
