@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: unity\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 11:37+0000\n"
-"PO-Revision-Date: 2026-09-01 18:03+0000\n"
-"Last-Translator: \"M.Sugahara\" <equaaqua@hotmail.com>\n"
+"PO-Revision-Date: 2026-12-18 17:33+0000\n"
+"Last-Translator: Hosted Weblate user 151872 "
+"<largestone@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/lomiri/lomiri/"
 "ja/>\n"
 "Language: ja\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Launchpad-Export-Date: 2016-11-23 06:35+0000\n"
 
 #: data/lomiri.desktop.in:3 qml/Components/KeyboardShortcutsOverlay.qml:55
@@ -344,7 +345,7 @@ msgstr "現在のウィンドウを最小化したり、復元したりします
 #: qml/Components/KeyboardShortcutsOverlay.qml:306
 #: qml/Components/KeyboardShortcutsOverlay.qml:417
 msgid "Ctrl + Super + Left or Right"
-msgstr "Ctrl + Super + Left or Right"
+msgstr "Ctrl + Super + Left または Right"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:311
 msgid "Semi-maximizes the current window."
@@ -360,37 +361,27 @@ msgstr "現在のウィンドウを閉じる。"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:335
 msgid "Screens and Workspaces"
-msgstr ""
+msgstr "画面とワークスペース"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:342
-#, fuzzy
-#| msgid "Ctrl + Super + Left or Right"
 msgid "Ctrl + Alt + Left or Right"
-msgstr "Ctrl + Super + Left or Right"
+msgstr "Ctrl + Alt + Left または Right"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:347
-#, fuzzy
-#| msgid "Switches between applications."
 msgid "Switches between workspaces."
-msgstr "アプリケーションを切り替えます。"
+msgstr "ワークスペースを切り替えます。"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:355
-#, fuzzy
-#| msgid "Ctrl + Alt + T"
 msgid "Ctrl + Alt + Up or Down"
-msgstr "Ctrl + Alt + T"
+msgstr "Ctrl + Alt + Up または Down"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:360
-#, fuzzy
-#| msgid "Switches between applications."
 msgid "Switches between screens."
-msgstr "アプリケーションを切り替えます。"
+msgstr "画面を切り替えます。"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:368
-#, fuzzy
-#| msgid "Ctrl + Super + Left or Right"
 msgid "Ctrl + Alt + Shift + Left or Right"
-msgstr "Ctrl + Super + Left or Right"
+msgstr "Ctrl + Alt + Shift + Left または Right"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:373
 msgid "Moves current app between workspaces."
@@ -697,7 +688,7 @@ msgstr "上端からスワイプすると、通知とクイック設定にアク
 #: qml/Wizard/Page.qml:59
 msgctxt "Button: Go back one page in the Wizard"
 msgid "Back"
-msgstr "バック"
+msgstr "戻る"
 
 #: qml/Wizard/Pages/10-welcome.qml:29
 msgid "Language"
