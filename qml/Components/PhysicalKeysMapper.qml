@@ -45,7 +45,11 @@ Item {
     readonly property bool superPressed: d.superPressed
     readonly property bool superTabPressed: d.superTabPressed
 
-    property int powerKeyLongPressTime: 2000
+    // Keep in sync with power_button_long_press_timeout in repowerd
+    property int powerKeyLongPressTime: 600
+
+    // If the camera app is active, use the volume keys as trigger instead
+    property bool isCameraAppFocused: false
 
     // For testing. If running windowed (e.g. tryShell), Alt+Tab is taken by the
     // running desktop, set this to true to use Ctrl+Tab instead.
@@ -135,11 +139,11 @@ Item {
             d.powerButtonPressStart = -1;
             event.accepted = true;
         } else if (event.key == Qt.Key_VolumeDown) {
-            if (!d.ignoreVolumeEvents) root.volumeDownTriggered();
+            if (!d.ignoreVolumeEvents && !isCameraAppFocused) root.volumeDownTriggered();
             d.volumeDownKeyPressed = false;
             if (!d.volumeUpKeyPressed) d.ignoreVolumeEvents = false;
         } else if (event.key == Qt.Key_VolumeUp) {
-            if (!d.ignoreVolumeEvents) root.volumeUpTriggered();
+            if (!d.ignoreVolumeEvents && !isCameraAppFocused) root.volumeUpTriggered();
             d.volumeUpKeyPressed = false;
             if (!d.volumeDownKeyPressed) d.ignoreVolumeEvents = false;
         } else if (event.key == Qt.Key_Alt || (root.controlInsteadOfAlt && event.key == Qt.Key_Control)) {
