@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: unity\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 11:37+0000\n"
-"PO-Revision-Date: 2026-11-25 12:27+0000\n"
+"PO-Revision-Date: 2026-12-19 00:12+0000\n"
 "Last-Translator: Daniel Frost <danfro@users.noreply.hosted.weblate.org>\n"
-"Language-Team: German <https://hosted.weblate.org/projects/lomiri/lomiri/de/"
-">\n"
+"Language-Team: German <https://hosted.weblate.org/projects/lomiri/lomiri/de/>"
+"\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Launchpad-Export-Date: 2016-11-23 06:35+0000\n"
 
 #: data/lomiri.desktop.in:3 qml/Components/KeyboardShortcutsOverlay.qml:55
@@ -724,10 +724,9 @@ msgstr "Willkommen bei Lomiri"
 #. TRANSLATORS: %1 is the detected distro name
 #: qml/Wizard/Pages/10-welcome-update.qml:104
 #: qml/Wizard/Pages/80-finished.qml:98
-#, fuzzy, qt-format
-#| msgid "Welcome to Lomiri"
+#, qt-format
 msgid "Welcome to Lomiri on %1"
-msgstr "Willkommen bei Lomiri"
+msgstr "Willkommen bei Lomiri auf %1"
 
 #. TRANSLATORS: %1 is the set distro name and version
 #. TRANSLATORS: %1 is the set distro name
@@ -738,27 +737,23 @@ msgid "Welcome to %1"
 msgstr "Willkommen bei %1"
 
 #: qml/Wizard/Pages/10-welcome-update.qml:122
-#, fuzzy
-#| msgid "We will make sure your device is ready to use %1 %2"
 msgid "We will make sure your device is ready to use Lomiri"
 msgstr ""
-"Wir werden sicherstellen, dass Dein Gerät zur Nutzung von %1 %2 bereit ist"
+"Wir werden sicherstellen, dass Dein Gerät zur Nutzung von Lomiri bereit ist"
 
 #. TRANSLATORS: %1 is the detected distro name and version
 #: qml/Wizard/Pages/10-welcome-update.qml:125
-#, fuzzy, qt-format
-#| msgid "We will make sure your device is ready to use %1 %2"
+#, qt-format
 msgid "We will make sure your device is ready to use Lomiri on %1"
 msgstr ""
-"Wir werden sicherstellen, dass Dein Gerät zur Nutzung von %1 %2 bereit ist"
+"Wir werden sicherstellen, dass Dein Gerät zur Nutzung von Lomiri auf %2 "
+"bereit ist"
 
 #. TRANSLATORS: %1 is the set distro name and version
 #: qml/Wizard/Pages/10-welcome-update.qml:128
-#, fuzzy, qt-format
-#| msgid "We will make sure your device is ready to use %1 %2"
+#, qt-format
 msgid "We will make sure your device is ready to use %1"
-msgstr ""
-"Wir werden sicherstellen, dass Dein Gerät zur Nutzung von %1 %2 bereit ist"
+msgstr "Wir werden sicherstellen, dass Dein Gerät zur Nutzung von %1 bereit ist"
 
 #: qml/Wizard/Pages/11-changelog.qml:28
 msgid "What's new"
