@@ -55,8 +55,8 @@ MousePointer {
             x: -imageInfo.hotspot.x
             y: -imageInfo.hotspot.y
             source: imageInfo.imageSource
-            width: sourceSize.width
-            height: sourceSize.height
+            width: Math.min(sourceSize.width, 24)
+            height: Math.min(sourceSize.height, 24)
         }
     }
 }
