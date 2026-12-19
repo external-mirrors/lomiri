@@ -946,13 +946,15 @@ void TopLevelWindowModel::clear()
 {
     DEBUG_MSG << "()";
 
+    // While the focused window still exists, as this tells it that it lost focus
+    setFocusedWindow(nullptr);
+
     while(m_windowModel.count() > 0) {
         ModelEntry entry = m_windowModel.takeAt(0);
         disconnect(entry.window, 0, this, 0);
         delete entry.window;
     }
     m_allSurfaces.clear();
-    setFocusedWindow(nullptr);
     m_focusedWindowCleared = false;
     m_previousWindow = nullptr;
 }
