@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: unity\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 11:37+0000\n"
-"PO-Revision-Date: 2026-12-18 17:33+0000\n"
+"PO-Revision-Date: 2026-12-19 06:09+0000\n"
 "Last-Translator: Hosted Weblate user 151872 "
 "<largestone@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/lomiri/lomiri/"
@@ -388,10 +388,8 @@ msgid "Moves current app between workspaces."
 msgstr ""
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:381
-#, fuzzy
-#| msgid "Ctrl + Super + Down"
 msgid "Ctrl + Alt + Shift + Up or Down"
-msgstr "Ctrl + Super + Down"
+msgstr "Ctrl + Alt + Shift + Up または Down"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:386
 msgid "Moves current app between screens."
@@ -402,10 +400,8 @@ msgid "Stages"
 msgstr ""
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:404
-#, fuzzy
-#| msgid "Super + A"
 msgid "Super + S"
-msgstr "Super + A"
+msgstr "Super + S"
 
 #: qml/Components/KeyboardShortcutsOverlay.qml:409
 msgid "Shows or hides the side stage."
@@ -702,23 +698,20 @@ msgstr "言語"
 #: qml/Wizard/Pages/passcode-desktop.qml:154
 #: qml/Wizard/Pages/password-set.qml:153
 msgid "Next"
-msgstr "次"
+msgstr "次へ"
 
 #: qml/Wizard/Pages/10-welcome-update.qml:101
 #: qml/Wizard/Pages/80-finished.qml:95
-#, fuzzy
-#| msgid "Welcome to %1"
 msgid "Welcome to Lomiri"
-msgstr "%1へようこそ"
+msgstr "Lomiriへようこそ"
 
 #. TRANSLATORS: %1 is the detected distro name and version
 #. TRANSLATORS: %1 is the detected distro name
 #: qml/Wizard/Pages/10-welcome-update.qml:104
 #: qml/Wizard/Pages/80-finished.qml:98
-#, fuzzy, qt-format
-#| msgid "Welcome to %1"
+#, qt-format
 msgid "Welcome to Lomiri on %1"
-msgstr "%1へようこそ"
+msgstr "%1のLomiriへようこそ"
 
 #. TRANSLATORS: %1 is the set distro name and version
 #. TRANSLATORS: %1 is the set distro name
@@ -729,24 +722,20 @@ msgid "Welcome to %1"
 msgstr "%1へようこそ"
 
 #: qml/Wizard/Pages/10-welcome-update.qml:122
-#, fuzzy
-#| msgid "We will make sure your device is ready to use %1 %2"
 msgid "We will make sure your device is ready to use Lomiri"
-msgstr "お使いのデバイスが %1 %2 を使用できる状態であることを確認します"
+msgstr "お使いのデバイスがLomiriを使用できる状態であることを確認します"
 
 #. TRANSLATORS: %1 is the detected distro name and version
 #: qml/Wizard/Pages/10-welcome-update.qml:125
-#, fuzzy, qt-format
-#| msgid "We will make sure your device is ready to use %1 %2"
+#, qt-format
 msgid "We will make sure your device is ready to use Lomiri on %1"
-msgstr "お使いのデバイスが %1 %2 を使用できる状態であることを確認します"
+msgstr "お使いのデバイスが%1のLomiriを使用できる状態であることを確認します"
 
 #. TRANSLATORS: %1 is the set distro name and version
 #: qml/Wizard/Pages/10-welcome-update.qml:128
-#, fuzzy, qt-format
-#| msgid "We will make sure your device is ready to use %1 %2"
+#, qt-format
 msgid "We will make sure your device is ready to use %1"
-msgstr "お使いのデバイスが %1 %2 を使用できる状態であることを確認します"
+msgstr "お使いのデバイスが%1を使用できる状態であることを確認します"
 
 #: qml/Wizard/Pages/11-changelog.qml:28
 msgid "What's new"
