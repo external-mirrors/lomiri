@@ -60,7 +60,7 @@ protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
 
 private Q_SLOTS:
-    void removeShortcut(QObject *obj);
+    void removeDestroyedShortcuts();
 
 private:
     GlobalShortcutList m_shortcuts;

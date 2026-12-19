@@ -63,21 +63,20 @@ void GlobalShortcutRegistry::addShortcut(const QVariant &seq, GlobalShortcut *sc
             m_shortcuts.insert(seq, shortcuts);
         }
 
-        connect(sc, &GlobalShortcut::destroyed, this, &GlobalShortcutRegistry::removeShortcut);
+        connect(sc, &GlobalShortcut::destroyed, this, &GlobalShortcutRegistry::removeDestroyedShortcuts);
     }
 }
 
-void GlobalShortcutRegistry::removeShortcut(QObject *obj)
+void GlobalShortcutRegistry::removeDestroyedShortcuts()
 {
+    // Our pointers to a shortcut are null by the time it emits destroyed(). Don't look for its
+    // address instead: that makes new QPointers to it, which isn't allowed during its destruction.
     QMutableMapIterator<QVariant, QVector<QPointer<GlobalShortcut>>> it(m_shortcuts);
     while (it.hasNext()) {
         it.next();
-        GlobalShortcut * scObj = static_cast<GlobalShortcut *>(obj);
-        if (scObj && it.value().contains(scObj)) {
-            it.value().removeAll(scObj);
-            if (it.value().isEmpty()) {
-                it.remove();
-            }
+        it.value().removeAll(QPointer<GlobalShortcut>());
+        if (it.value().isEmpty()) {
+            it.remove();
         }
     }
 }
