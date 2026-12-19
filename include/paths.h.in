@@ -103,16 +103,6 @@ inline QStringList overrideImportPaths() {
     return paths;
 }
 
-inline QStringList nonMirImportPaths() {
-    QStringList paths;
-    if (isRunningInstalled()) {
-        paths << installRoot() + QStringLiteral("@SHELL_INSTALL_QML@/nonmirplugins");
-    } else {
-        paths << buildDirectory() + QStringLiteral("/nonmirplugins");
-    }
-    return paths;
-}
-
 inline QStringList fallbackImportPaths() {
     QStringList paths;
     if (isRunningInstalled()) {
