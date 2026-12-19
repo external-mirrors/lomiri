@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 11:37+0000\n"
-"PO-Revision-Date: 2026-12-18 17:33+0000\n"
+"PO-Revision-Date: 2026-12-19 06:09+0000\n"
 "Last-Translator: Zahid Dewan <jahid015@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Bengali (Bangladesh) <https://hosted.weblate.org/projects/"
 "lomiri/lomiri/bn_BD/>\n"
@@ -41,7 +41,7 @@ msgstr ""
 
 #: plugins/LightDM/Greeter.cpp:214
 msgid "Username"
-msgstr ""
+msgstr "ব্যবহারকারীর নাম(username)"
 
 #: plugins/LightDM/Greeter.cpp:258
 msgid "Failed to authenticate"
