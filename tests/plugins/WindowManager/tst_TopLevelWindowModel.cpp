@@ -43,6 +43,8 @@ private Q_SLOTS:
     void secondSurfaceIsHidden();
     void rootFocus();
     void rootFocusInhibit();
+    void closeAllWindowsWhileAppsAreStarting();
+    void closeAllWindowsWithoutWindows();
 
 private:
     Workspace* workspace{nullptr};
@@ -198,6 +200,36 @@ void tst_TopLevelWindowModel::rootFocusInhibit()
     QVERIFY(!dummyWindow1->focused());
     QVERIFY(dummyWindow2->focused());
     QVERIFY(dummyWindow1FocusSpy->empty());
+}
+
+// Apps that have no surface yet are gone as soon as they're asked to close, which takes their
+// windows out of the model while it's still closing the others.
+void tst_TopLevelWindowModel::closeAllWindowsWhileAppsAreStarting()
+{
+    QVector<QString> closed;
+    for (int i = 0; i < 4; ++i) {
+        auto application = static_cast<Application*>(
+            applicationManager->startApplication(QStringLiteral("app%1").arg(i), QStringList()));
+        connect(application, &Application::closeCalled, this, [this, application, &closed] {
+            closed.append(application->appId());
+            applicationManager->removeApplication(application);
+        });
+    }
+    QCOMPARE(topLevelWindowModel->rowCount(), 4);
+
+    QSignalSpy closedAllWindowsSpy(topLevelWindowModel, &TopLevelWindowModel::closedAllWindows);
+    topLevelWindowModel->closeAllWindows();
+
+    QCOMPARE(closed.count(), 4);
+    QCOMPARE(topLevelWindowModel->rowCount(), 0);
+    QCOMPARE(closedAllWindowsSpy.count(), 1);
+}
+
+void tst_TopLevelWindowModel::closeAllWindowsWithoutWindows()
+{
+    QSignalSpy closedAllWindowsSpy(topLevelWindowModel, &TopLevelWindowModel::closedAllWindows);
+    topLevelWindowModel->closeAllWindows();
+    QCOMPARE(closedAllWindowsSpy.count(), 1);
 }
 
 QTEST_MAIN(tst_TopLevelWindowModel)

@@ -115,7 +115,7 @@ public:
 
     }
 
-    void close() override {}
+    void close() override { Q_EMIT closeCalled(); }
     QString appId() const override { return m_appId;}
     QString name() const override { return "foo"; }
     QString comment() const override { return "bar"; }
@@ -149,6 +149,10 @@ public:
     bool serverSideDecoration() const override { return false; }
     int surfaceCount() const override { return 0; }
 
+Q_SIGNALS:
+    void closeCalled();
+
+public:
     QString m_appId;
     State m_state;
     RequestedState m_requestedState;
@@ -207,13 +211,22 @@ public:
         return application;
     }
 
+    void removeApplication(Application *application)
+    {
+        int const index = m_applications.indexOf(application);
+        beginRemoveRows(QModelIndex(), index, index);
+        m_applications.removeAt(index);
+        endRemoveRows();
+        application->deleteLater();
+    }
+
     bool stopApplication(const QString &) override { return true; }
 
 private:
     void prepend(Application *application)
     {
         beginInsertRows(QModelIndex(), 0 /*first*/, 0 /*last*/);
-        m_applications.append(application);
+        m_applications.prepend(application);
         endInsertRows();
     }
 

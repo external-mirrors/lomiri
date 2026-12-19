@@ -27,6 +27,7 @@
 
 // Qt
 #include <QDebug>
+#include <QPointer>
 
 // local
 #include "Window.h"
@@ -959,14 +960,25 @@ void TopLevelWindowModel::clear()
 void TopLevelWindowModel::closeAllWindows()
 {
     m_closingAllApps = true;
-    for (auto win : m_windowModel) {
-        win.window->close();
-    }
 
-    // This is done after the for loop in the unlikely event that
-    // an app starts in between this
     if (m_windowModel.isEmpty()) {
         Q_EMIT closedAllWindows();
+        return;
+    }
+
+    // Closing the window of an app that's still starting removes it from the model, and deletes it,
+    // right away. So don't iterate over the model itself.
+    QVector<QPointer<Window>> windows;
+    windows.reserve(m_windowModel.count());
+    for (auto const &entry : qAsConst(m_windowModel)) {
+        windows.append(entry.window);
+    }
+
+    // removeAt() emits closedAllWindows() once the last one is gone
+    for (auto const &window : qAsConst(windows)) {
+        if (window) {
+            window->close();
+        }
     }
 }
 
