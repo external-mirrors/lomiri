@@ -15,6 +15,7 @@
  */
 
 #include "globalshortcut.h"
+#include "globalshortcutregistry.h"
 
 #include <QtTest>
 #include <QtQuick/QQuickView>
@@ -66,6 +67,27 @@ private Q_SLOTS:
         QTest::keyClick(m_view, Qt::Key_L, Qt::ControlModifier|Qt::AltModifier);
         // verify we didn't get any signal back, shortcut is not active
         QTRY_COMPARE(shortcutSpy.count(), 0);
+    }
+
+    // A destroyed shortcut has to go from all the sequences it's registered for
+    void testDestroyedShortcuts()
+    {
+        GlobalShortcutRegistry registry;
+        auto first = new GlobalShortcut;
+        auto second = new GlobalShortcut;
+        for (int seq : {Qt::Key_A, Qt::Key_B, Qt::Key_C}) {
+            registry.addShortcut(seq, first);
+        }
+        registry.addShortcut(Qt::Key_B, second);
+
+        delete first;
+        QVERIFY(!registry.hasShortcut(Qt::Key_A));
+        QVERIFY(registry.hasShortcut(Qt::Key_B));
+        QCOMPARE(registry.shortcuts().value(Qt::Key_B).count(), 1);
+        QVERIFY(!registry.hasShortcut(Qt::Key_C));
+
+        delete second;
+        QVERIFY(registry.shortcuts().isEmpty());
     }
 
 private:
