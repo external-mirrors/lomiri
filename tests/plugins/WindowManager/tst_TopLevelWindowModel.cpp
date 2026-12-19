@@ -45,6 +45,7 @@ private Q_SLOTS:
     void rootFocusInhibit();
     void closeAllWindowsWhileAppsAreStarting();
     void closeAllWindowsWithoutWindows();
+    void clearFocusedWindowWithoutSurface();
 
 private:
     Workspace* workspace{nullptr};
@@ -230,6 +231,25 @@ void tst_TopLevelWindowModel::closeAllWindowsWithoutWindows()
     QSignalSpy closedAllWindowsSpy(topLevelWindowModel, &TopLevelWindowModel::closedAllWindows);
     topLevelWindowModel->closeAllWindows();
     QCOMPARE(closedAllWindowsSpy.count(), 1);
+}
+
+// As when the shell shuts down while an app is still starting
+void tst_TopLevelWindowModel::clearFocusedWindowWithoutSurface()
+{
+    applicationManager->startApplication(QStringLiteral("hello-world"), QStringList());
+    QPointer<Window> window = topLevelWindowModel->windowAt(0);
+    QVERIFY(window);
+    QCOMPARE(topLevelWindowModel->focusedWindow(), window.data());
+    QVERIFY(window->focused());
+
+    // Whoever listens to the window has to hear about it while it still exists
+    QSignalSpy windowFocusSpy(window.data(), &Window::focusedChanged);
+    WindowManagerObjects::instance()->setSurfaceManager(nullptr);
+
+    QCOMPARE(windowFocusSpy.count(), 1);
+    QVERIFY(!window);
+    QCOMPARE(topLevelWindowModel->rowCount(), 0);
+    QCOMPARE(topLevelWindowModel->focusedWindow(), nullptr);
 }
 
 QTEST_MAIN(tst_TopLevelWindowModel)
