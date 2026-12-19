@@ -131,12 +131,16 @@ void LomiriApplication::setupQmlEngine()
 
     m_qmlEngine->setNetworkAccessManagerFactory(new CachingNetworkManagerFactory);
 
-    QObject::connect(m_qmlEngine, &QQmlEngine::quit, this, [=](){
+    // Leave through the event loop, so that main() gets to destroy everything in order. Calling
+    // ::exit() from here would destroy Qt's globals while other threads, such as the render thread
+    // and the one that stores window states, are still using them.
+    // Queued, as exit() does nothing if the event loop isn't running yet.
+    QObject::connect(m_qmlEngine, &QQmlEngine::quit, this, [](){
         qDebug().nospace().noquote() << "Quitting Lomiri... Bye!";
-        ::exit(0);
-    });
-    QObject::connect(m_qmlEngine, &QQmlEngine::exit, this, [=](int ret){
+        QCoreApplication::exit(0);
+    }, Qt::QueuedConnection);
+    QObject::connect(m_qmlEngine, &QQmlEngine::exit, this, [](int ret){
         qDebug().nospace().noquote() << "Exiting Lomiri... Bye!";
-        ::exit(ret);
-    });
+        QCoreApplication::exit(ret);
+    }, Qt::QueuedConnection);
 }
