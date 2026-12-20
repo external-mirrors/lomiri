@@ -1,38 +1,26 @@
-include_directories(
-    ${CMAKE_SOURCE_DIR}/plugins/WindowManager
-    ${CMAKE_CURRENT_BINARY_DIR}
-    ${CMAKE_SOURCE_DIR}/tests/mocks
-    ${liblomiri-private_SOURCE_DIR}
-    )
-
 add_executable(TopLevelWindowModelTestExec
     tst_TopLevelWindowModel.cpp
     QtMirApplicationMocks.h
 
     ${CMAKE_SOURCE_DIR}/tests/mocks/QtMir/Application/MirSurfaceListModel.cpp
 
-    ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/ApplicationInfoInterface.h
-    ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/ApplicationManagerInterface.h
-    ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/Mir.h
-    ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/MirSurfaceInterface.h
-    ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/MirSurfaceListInterface.h
-    ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/SurfaceManagerInterface.h
     )
 
-target_link_libraries(TopLevelWindowModelTestExec
-    Qt5::Test Qt5::Core Qt5::Gui Qt5::Qml Qt5::Quick
-    windowmanager-qml
+target_include_directories(TopLevelWindowModelTestExec PRIVATE ${CMAKE_SOURCE_DIR}/tests/mocks)
+
+target_link_libraries(TopLevelWindowModelTestExec PRIVATE
     lomiri-private
+    lomiri-shell-application
+    windowmanager
+    Qt::Core
+    Qt::Gui
+    Qt::Qml
+    Qt::Quick
+    Qt::Test
 )
 
 install(TARGETS TopLevelWindowModelTestExec
     DESTINATION "${SHELL_PRIVATE_FULL_LIBEXECDIR}/tests/plugins/WindowManager"
 )
 
-# To find libwindowmanager-qml.so
-set_target_properties(TopLevelWindowModelTestExec PROPERTIES
-        INSTALL_RPATH "${SHELL_PRIVATE_FULL_LIBDIR}")
-
-add_lomiri_unittest(TopLevelWindowModel TopLevelWindowModelTestExec
-    ENVIRONMENT LD_LIBRARY_PATH=${LOMIRI_PLUGINPATH}/WindowManager
-)
+add_lomiri_unittest(TopLevelWindowModel TopLevelWindowModelTestExec)

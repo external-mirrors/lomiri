@@ -1,18 +1,15 @@
-find_package(Qt5DBus REQUIRED)
-
-include_directories(
-    ${CMAKE_SOURCE_DIR}/plugins/Lomiri/ApplicationMenu
-    ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_CURRENT_BINARY_DIR}
+qt_add_qml_module(mockapplicationmenuplugin
+    URI Lomiri.ApplicationMenu
+    VERSION 1.0
+    PLUGIN_TARGET mockapplicationmenuplugin
+    SOURCES
+        mockapplicationmenuregistry.cpp
+        plugin.cpp
+        ${CMAKE_SOURCE_DIR}/plugins/Lomiri/ApplicationMenu/applicationmenuregistry.cpp
 )
 
-set(FakeApplicationMenu_SRCS
-    ${CMAKE_SOURCE_DIR}/plugins/Lomiri/ApplicationMenu/applicationmenuregistry.cpp
-    mockapplicationmenuregistry.cpp
-    plugin.cpp)
+target_include_directories(mockapplicationmenuplugin PRIVATE ${CMAKE_SOURCE_DIR}/plugins/Lomiri/ApplicationMenu)
 
-add_library(FakeApplicationMenu-qml MODULE ${FakeApplicationMenu_SRCS})
+target_link_libraries(mockapplicationmenuplugin PRIVATE Qt::DBus Qt::Qml)
 
-target_link_libraries(FakeApplicationMenu-qml Qt5::Qml Qt5::DBus)
-
-add_lomiri_mock(Lomiri.ApplicationMenu 1.0 Lomiri/ApplicationMenu PREFIX mocks TARGETS FakeApplicationMenu-qml)
+install_qml_module(mockapplicationmenuplugin DESTINATION ${SHELL_INSTALL_QML}/mocks)

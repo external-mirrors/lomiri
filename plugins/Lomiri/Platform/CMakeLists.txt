@@ -1,11 +1,12 @@
-find_package(Qt5DBus REQUIRED)
+qt_add_qml_module(platformplugin
+    URI Lomiri.Platform
+    VERSION 1.0
+    PLUGIN_TARGET platformplugin
+    SOURCES
+        platform.cpp
+        plugin.cpp
+)
 
-set(platformplugin_SRCS
-    platform.cpp
-    plugin.cpp)
+target_link_libraries(platformplugin PRIVATE Qt::DBus Qt::Qml)
 
-add_library(Platform-qml SHARED ${platformplugin_SRCS})
-
-target_link_libraries(Platform-qml Qt5::DBus Qt5::Qml)
-
-add_lomiri_plugin(Lomiri.Platform 1.0 Lomiri/Platform TARGETS Platform-qml)
+install_qml_module(platformplugin DESTINATION ${SHELL_INSTALL_QML})

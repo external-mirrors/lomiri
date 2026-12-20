@@ -1,24 +1,24 @@
-include_directories(
-    ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_SOURCE_DIR}/plugins/Lomiri/Launcher/
+qt_add_qml_module(mocklauncherplugin
+    URI Lomiri.Launcher
+    VERSION 0.1
+    PLUGIN_TARGET mocklauncherplugin
+    SOURCES
+        MockAppDrawerModel.cpp
+        MockLauncherItem.cpp
+        MockLauncherModel.cpp
+        MockQuickListModel.cpp
+        plugin.cpp
+        ${CMAKE_SOURCE_DIR}/plugins/Utils/applicationsfiltermodel.cpp
 )
 
-set(MockLauncherModel_SOURCES
-    ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/ApplicationManagerInterface.h
-    ${CMAKE_SOURCE_DIR}/include/lomiri/shell/launcher/LauncherItemInterface.h
-    ${CMAKE_SOURCE_DIR}/include/lomiri/shell/launcher/LauncherModelInterface.h
-    ${CMAKE_SOURCE_DIR}/include/lomiri/shell/launcher/QuickListModelInterface.h
-    ${CMAKE_SOURCE_DIR}/include/lomiri/shell/launcher/AppDrawerModelInterface.h
-    plugin.cpp
-    MockLauncherModel.cpp
-    MockLauncherItem.cpp
-    MockQuickListModel.cpp
-    MockAppDrawerModel.cpp
-    ${CMAKE_SOURCE_DIR}/plugins/Utils/applicationsfiltermodel.cpp
+target_include_directories(mocklauncherplugin PRIVATE ${CMAKE_SOURCE_DIR}/plugins/Lomiri/Launcher)
+
+target_link_libraries(mocklauncherplugin PRIVATE
+    lomiri-paths
+    lomiri-shell-application
+    lomiri-shell-launcher
+    Qt::Core
+    Qt::Quick
 )
 
-add_library(MockLauncherPlugin MODULE ${MockLauncherModel_SOURCES})
-
-target_link_libraries(MockLauncherPlugin Qt5::Core Qt5::Quick)
-
-add_lomiri_mock(Lomiri.Launcher 0.1 Lomiri/Launcher TARGETS MockLauncherPlugin)
+install_qml_module(mocklauncherplugin DESTINATION ${SHELL_INSTALL_QML}/mocks)

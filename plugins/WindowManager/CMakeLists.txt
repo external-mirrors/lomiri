@@ -1,47 +1,41 @@
-include_directories(
-    SYSTEM
-    ${QTMIRSERVER_INCLUDE_DIRS}
-    ${Qt5Gui_PRIVATE_INCLUDE_DIRS}
-    ${MIROIL_INCLUDE_DIRS}
+add_library(windowmanagerplugin MODULE WindowManagerPlugin.cpp)
+qt_add_qml_module(windowmanager STATIC
+    URI WindowManager
+    VERSION 1.0
+    PLUGIN_TARGET windowmanagerplugin
+    SOURCES
+        AvailableDesktopArea.cpp
+        InputMethodManager.cpp
+        Screen.cpp
+        ScreenAttached.cpp
+        Screens.cpp
+        ScreensConfiguration.cpp
+        ScreenWindow.cpp
+        TopLevelWindowModel.cpp
+        Window.cpp
+        WindowManagerObjects.cpp
+        WindowMargins.cpp
+        Workspace.cpp
+        WorkspaceManager.cpp
+        WorkspaceModel.cpp
 )
 
-include_directories(
-    ${CMAKE_CURRENT_SOURCE_DIR}
-    ${liblomiri-private_SOURCE_DIR}
+target_include_directories(windowmanager PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+target_compile_definitions(windowmanager PRIVATE WINDOWMANAGERQML_LIBRARY)
+
+target_link_libraries(windowmanager
+    PUBLIC
+        lomiri-shell-application
+        PkgConfig::QTMIRSERVER
+        Qt::Gui
+        Qt::Qml
+        Qt::Quick
+    PRIVATE
+        lomiri-private
+        Qt::GuiPrivate
 )
 
-set(WINDOWMANAGER_SRC
-    AvailableDesktopArea.cpp
-    TopLevelWindowModel.cpp
-    Window.cpp
-    WindowManagerPlugin.cpp
-    WindowMargins.cpp
-    Screen.cpp
-    ScreenAttached.cpp
-    Screens.cpp
-    ScreensConfiguration.cpp
-    ScreenWindow.cpp
-    WindowManagerObjects.cpp
-    Workspace.cpp
-    WorkspaceManager.cpp
-    WorkspaceModel.cpp
-    InputMethodManager.cpp
-    ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/ApplicationInfoInterface.h
-    ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/ApplicationManagerInterface.h
-    ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/Mir.h
-    ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/MirSurfaceInterface.h
-    ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/MirSurfaceListInterface.h
-    ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/SurfaceManagerInterface.h
-)
+target_link_libraries(windowmanager PRIVATE PkgConfig::MIROIL)
 
-add_definitions(-DWINDOWMANAGERQML_LIBRARY)
-
-add_library(windowmanager-qml SHARED ${WINDOWMANAGER_SRC})
-
-target_link_libraries(windowmanager-qml
-    Qt5::Qml Qt5::Quick Qt5::Gui
-    ${QTMIRSERVER_LDFLAGS}
-    lomiri-private
-)
-
-add_lomiri_plugin(WindowManager 1.0 WindowManager TARGETS windowmanager-qml)
+install_qml_module(windowmanager DESTINATION ${SHELL_INSTALL_QML})

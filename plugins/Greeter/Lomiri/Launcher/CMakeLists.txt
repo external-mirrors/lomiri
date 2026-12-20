@@ -1,35 +1,26 @@
-pkg_check_modules(GSETTINGS_QT REQUIRED gsettings-qt)
-
-add_definitions(-DSM_BUSNAME=systemBus)
-
-include_directories(
-    ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_SOURCE_DIR}/plugins/AccountsService
-    ${GSETTINGS_QT_INCLUDE_DIRS}
-    ${liblomiri-private_SOURCE_DIR}
+qt_add_qml_module(greeterlauncherplugin
+    URI Lomiri.Launcher
+    VERSION 0.1
+    PLUGIN_TARGET greeterlauncherplugin
+    SOURCES
+        launcheritem.cpp
+        launchermodelas.cpp
+        plugin.cpp
+        quicklistentry.cpp
+        quicklistmodel.cpp
+        ${CMAKE_SOURCE_DIR}/plugins/AccountsService/AccountsServiceDBusAdaptor.cpp
 )
 
-set(QMLLAUNCHERPLUGINAS_SRC
-    plugin.cpp
-    launchermodelas.cpp
-    launcheritem.cpp
-    quicklistmodel.cpp
-    quicklistentry.cpp
-    ${CMAKE_SOURCE_DIR}/plugins/AccountsService/AccountsServiceDBusAdaptor.cpp
-    ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/ApplicationManagerInterface.h
-    ${CMAKE_SOURCE_DIR}/include/lomiri/shell/launcher/LauncherItemInterface.h
-    ${CMAKE_SOURCE_DIR}/include/lomiri/shell/launcher/LauncherModelInterface.h
-    ${CMAKE_SOURCE_DIR}/include/lomiri/shell/launcher/QuickListModelInterface.h
-    )
+target_include_directories(greeterlauncherplugin PRIVATE ${CMAKE_SOURCE_DIR}/plugins/AccountsService)
 
-add_library(LomiriLauncherAS-qml MODULE
-    ${QMLLAUNCHERPLUGINAS_SRC}
-    )
-
-target_link_libraries(LomiriLauncherAS-qml
+target_link_libraries(greeterlauncherplugin PRIVATE
     lomiri-private
-    ${GSETTINGS_QT_LDFLAGS}
-    Qt5::DBus Qt5::Qml Qt5::Gui
-    )
+    lomiri-shell-application
+    lomiri-shell-launcher
+    PkgConfig::GSETTINGS_QT
+    Qt::DBus
+    Qt::Gui
+    Qt::Qml
+)
 
-add_lomiri_greeter_plugin(Lomiri.Launcher 0.1 Lomiri/Launcher TARGETS LomiriLauncherAS-qml)
+install_qml_module(greeterlauncherplugin DESTINATION ${SHELL_INSTALL_QML}/Greeter)

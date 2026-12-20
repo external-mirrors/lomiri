@@ -1,20 +1,27 @@
-pkg_search_module(GD4 REQUIRED gnome-desktop-4)
-
-include_directories(
-    ${GD4_INCLUDE_DIRS} ${GLIB_INCLUDE_DIRS} ${GEONAMES_INCLUDE_DIRS}
-    ${CMAKE_SOURCE_DIR}/plugins/Wizard
+qt_add_qml_module(mockwizardplugin
+    URI Wizard
+    VERSION 0.1
+    PLUGIN_TARGET mockwizardplugin
+    SOURCES
+        mockplugin.cpp
+        MockSystem.cpp
+        ${CMAKE_SOURCE_DIR}/plugins/Wizard/Changelog.cpp
+        ${CMAKE_SOURCE_DIR}/plugins/Wizard/keyboardLayoutsModel.cpp
+        ${CMAKE_SOURCE_DIR}/plugins/Wizard/LocalePlugin.cpp
+        ${CMAKE_SOURCE_DIR}/plugins/Wizard/PageList.cpp
+        ${CMAKE_SOURCE_DIR}/plugins/Wizard/Status.cpp
+        ${CMAKE_SOURCE_DIR}/plugins/Wizard/timezonemodel.cpp
 )
 
-add_library(MockWizard-qml MODULE
-    mockplugin.cpp
-    MockSystem.cpp
-    ${CMAKE_SOURCE_DIR}/plugins/Wizard/Changelog.cpp
-    ${CMAKE_SOURCE_DIR}/plugins/Wizard/PageList.cpp
-    ${CMAKE_SOURCE_DIR}/plugins/Wizard/timezonemodel.cpp
-    ${CMAKE_SOURCE_DIR}/plugins/Wizard/LocalePlugin.cpp
-    ${CMAKE_SOURCE_DIR}/plugins/Wizard/Status.cpp
-    ${CMAKE_SOURCE_DIR}/plugins/Wizard/keyboardLayoutsModel.cpp
+target_include_directories(mockwizardplugin PRIVATE ${CMAKE_SOURCE_DIR}/plugins/Wizard)
+
+target_link_libraries(mockwizardplugin PRIVATE
+    lomiri-paths
+    PkgConfig::GD4
+    PkgConfig::GEONAMES
+    PkgConfig::GLIB
+    Qt::DBus
+    Qt::Qml
 )
 
-target_link_libraries(MockWizard-qml Qt5::DBus Qt5::Qml ${GD4_LDFLAGS} ${GLIB_LDFLAGS} ${GEONAMES_LDFLAGS})
-add_lomiri_mock(Wizard 0.1 Wizard TARGETS MockWizard-qml)
+install_qml_module(mockwizardplugin DESTINATION ${SHELL_INSTALL_QML}/mocks)

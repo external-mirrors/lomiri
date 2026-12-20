@@ -1,10 +1,12 @@
-add_definitions(-DSM_BUSNAME=sessionBus)
+qt_add_qml_module(mockpowerdplugin
+    URI Powerd
+    VERSION 0.1
+    PLUGIN_TARGET mockpowerdplugin
+    SOURCES
+        plugin.cpp
+        Powerd.cpp
+)
 
-add_library(MockPowerd-qml MODULE
-    plugin.cpp
-    Powerd.cpp
-    )
+target_link_libraries(mockpowerdplugin PRIVATE Qt::Qml)
 
-target_link_libraries(MockPowerd-qml Qt5::Qml)
-
-add_lomiri_mock(Powerd 0.1 Powerd TARGETS MockPowerd-qml)
+install_qml_module(mockpowerdplugin DESTINATION ${SHELL_INSTALL_QML}/mocks)

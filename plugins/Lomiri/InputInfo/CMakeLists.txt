@@ -1,38 +1,22 @@
-# This is a temporary snapshot of the WIP QInputInfo API as we
-# require this in lomiri now but upstream isn't finished yet.
-# Eventually this should be dropped in favor of the upstream
-# QInputInfo API.
-
-project(InputInfo)
-
-find_package(Qt5Core REQUIRED)
-find_package(Qt5Quick REQUIRED)
-
-pkg_check_modules(LIBUDEV REQUIRED libudev)
-pkg_check_modules(LIBEVDEV REQUIRED libevdev)
-
-include_directories(
-    ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_CURRENT_BINARY_DIR}
-    ${LIBUDEV_INCLUDE_DIRS}
-    ${LIBEVDEV_INCLUDE_DIRS}
+qt_add_qml_module(inputinfoplugin
+    URI Lomiri.InputInfo
+    VERSION 0.1
+    PLUGIN_TARGET inputinfoplugin
+    SOURCES
+        linux/qinputdeviceinfo_linux.cpp
+        plugin.cpp
+        qdeclarativeinputdevicemodel.cpp
+        qinputinfo.cpp
 )
 
-set(InputInfo_SOURCES
-    plugin.cpp
-    qinputinfo.cpp
-    qdeclarativeinputdevicemodel.cpp
-    linux/qinputdeviceinfo_linux.cpp
+target_include_directories(inputinfoplugin PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+
+target_link_libraries(inputinfoplugin PRIVATE
+    PkgConfig::LIBEVDEV
+    PkgConfig::LIBUDEV
+    Qt::Core
+    Qt::Qml
+    Qt::Quick
 )
 
-add_library(InputInfo SHARED
-    ${InputInfo_SOURCES}
-)
-
-target_link_libraries(InputInfo
-    ${LIBUDEV_LDFLAGS}
-    ${LIBEVDEV_LDFLAGS}
-    Qt5::Core Qt5::Qml Qt5::Quick
-)
-
-add_lomiri_plugin(Lomiri.InputInfo 0.1 Lomiri/InputInfo TARGETS InputInfo)
+install_qml_module(inputinfoplugin DESTINATION ${SHELL_INSTALL_QML})

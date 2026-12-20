@@ -1,31 +1,27 @@
-set(PLUGIN_CLASSNAME "FullLightDM")
-
-add_definitions(-DFULL_LIGHTDM)
-
-include_directories(
-    ../
-    ${CMAKE_CURRENT_BINARY_DIR}
-    )
-
-include_directories(
-    SYSTEM
-    ${LIBLIGHTDM_INCLUDE_DIRS}
-    )
-
 foreach(source_file ${QMLPLUGIN_SRC})
     list(APPEND RELATIVE_QMLPLUGIN_SRC ../${source_file})
 endforeach()
 
-add_library(FullLightDM-qml MODULE
-    ${RELATIVE_QMLPLUGIN_SRC}
-    )
+qt_add_qml_module(fulllightdmplugin
+    URI LightDM.FullLightDM
+    VERSION 0.1
+    PLUGIN_TARGET fulllightdmplugin
+    SOURCES ${RELATIVE_QMLPLUGIN_SRC}
+)
 
-target_link_libraries(FullLightDM-qml
+target_include_directories(fulllightdmplugin PRIVATE ${CMAKE_SOURCE_DIR}/plugins/Utils)
+
+target_compile_definitions(fulllightdmplugin PRIVATE FULL_LIGHTDM)
+
+target_link_libraries(fulllightdmplugin PRIVATE
+    lomiri-paths
     lomiri-private
-    ${LIBLIGHTDM_LDFLAGS}
-    ${LIBUSERMETRICSOUTPUT_LDFLAGS}
-    ${Intl_LIBRARIES}
-    Qt5::DBus Qt5::Gui Qt5::Qml
-    )
+    PkgConfig::LIBLIGHTDM
+    PkgConfig::LIBUSERMETRICSOUTPUT
+    Intl::Intl
+    Qt::DBus
+    Qt::Gui
+    Qt::Qml
+)
 
-add_lomiri_plugin(FullLightDM 0.1 LightDM/FullLightDM TARGETS FullLightDM-qml)
+install_qml_module(fulllightdmplugin DESTINATION ${SHELL_INSTALL_QML})

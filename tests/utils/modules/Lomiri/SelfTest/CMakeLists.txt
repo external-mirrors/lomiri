@@ -1,39 +1,32 @@
-find_package(QmlPlugins)
-
-add_definitions(-DQT_NO_KEYWORDS)
-
-pkg_check_modules(LOMIRIGESTURES REQUIRED LomiriGestures)
-
-include_directories(
-    ${CMAKE_SOURCE_DIR}/src
+qt_add_qml_module(selftestplugin
+    URI Lomiri.SelfTest
+    VERSION 0.1
+    PLUGIN_TARGET selftestplugin
+    SOURCES
+        plugin.cpp
+        testutil.cpp
+        TouchEventSequenceWrapper.cpp
+    QML_FILES
+        LomiriTestCase.qml
+        MouseTouchEmulationCheckbox.qml
+        StageTestCase.qml
 )
 
-include_directories(
-    SYSTEM
-    ${Qt5Gui_PRIVATE_INCLUDE_DIRS}
-    ${Qt5Quick_PRIVATE_INCLUDE_DIRS}
-    ${LOMIRIGESTURES_INCLUDE_DIRS}
-    ${LOMIRIGESTURES_INCLUDEDIR}/LomiriGestures/${LOMIRIGESTURES_VERSION}
+target_include_directories(selftestplugin PRIVATE ${CMAKE_SOURCE_DIR}/src)
+
+target_link_libraries(selftestplugin PRIVATE
+    lomiri-gestures-private
+    Qt::Core
+    Qt::GuiPrivate
+    Qt::Quick
+    Qt::QuickPrivate
+    Qt::Test
 )
 
-set(LomiriTestQML_SOURCES
-    testutil.cpp
-    plugin.cpp
-    TouchEventSequenceWrapper.cpp
-)
-
-if (ENABLE_TOUCH_EMULATION)
-    set(LomiriTestQML_SOURCES ${LomiriTestQML_SOURCES} MouseTouchAdaptor.cpp)
+if (MOUSETOUCHADAPTOR_LIBS_FOUND)
+    target_sources(selftestplugin PRIVATE MouseTouchAdaptor.cpp)
+    target_compile_definitions(selftestplugin PRIVATE LOMIRI_ENABLE_TOUCH_EMULATION)
+    target_link_libraries(selftestplugin PRIVATE PkgConfig::MOUSETOUCHADAPTOR_LIBS)
 endif()
 
-add_library(LomiriTestQml MODULE ${LomiriTestQML_SOURCES})
-target_link_libraries(LomiriTestQml ${LOMIRIGESTURES_LIBRARIES} Qt5::Core Qt5::Quick Qt5::Test)
-
-if (ENABLE_TOUCH_EMULATION)
-    target_link_libraries(LomiriTestQml ${MOUSETOUCHADAPTOR_LIBS_LDFLAGS})
-endif()
-
-# To find libLomiriGestures.so
-set_target_properties(LomiriTestQml PROPERTIES INSTALL_RPATH "${SHELL_PRIVATE_FULL_LIBDIR}")
-
-add_lomiri_mock(Lomiri.SelfTest 0.1 Lomiri/SelfTest PREFIX utils TARGETS LomiriTestQml)
+install_qml_module(selftestplugin DESTINATION ${SHELL_INSTALL_QML}/utils)

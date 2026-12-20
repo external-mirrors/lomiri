@@ -1,13 +1,3 @@
-include_directories(
-    ${UtilsQmlPlugin_SOURCE_DIR}
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../../plugins/Utils
-    ${CMAKE_CURRENT_BINARY_DIR}
-    )
-
-add_definitions(-DCONFIG_TESTING)
-
-execute_process(COMMAND mktemp -d OUTPUT_VARIABLE TMPDIR OUTPUT_STRIP_TRAILING_WHITESPACE)
-
 foreach(util_test
     QLimitProxyModel
     LomiriSortFilterProxyModel
@@ -15,13 +5,17 @@ foreach(util_test
     WindowStateStorage
 )
     add_executable(${util_test}TestExec ${util_test}Test.cpp ModelTest.cpp)
-    target_link_libraries(${util_test}TestExec Qt5::Test Qt5::Core Qt5::Qml Utils-qml)
+    target_link_libraries(${util_test}TestExec PRIVATE
+        lomiri-shell-application
+        lomiriutils
+        Qt::Core
+        Qt::Qml
+        Qt::Test
+    )
     install(TARGETS ${util_test}TestExec
         DESTINATION "${SHELL_PRIVATE_FULL_LIBEXECDIR}/tests/plugins/Utils"
     )
-    add_lomiri_unittest(${util_test} ${util_test}TestExec ADD_TEST
-        ENVIRONMENT LD_LIBRARY_PATH=${CMAKE_BINARY_DIR}/plugins/Utils
-    )
+    add_lomiri_unittest(${util_test} ${util_test}TestExec ADD_TEST)
 
 endforeach()
 
@@ -30,12 +24,17 @@ add_lomiri_qmlunittest(. UtilsStyle)
 
 # URLDispatcher test needs dbus-test-runner because it claims a dbus name
 add_executable(URLDispatcherTestExec URLDispatcherTest.cpp)
-target_link_libraries(URLDispatcherTestExec Qt5::Test Qt5::Core Qt5::Qml Utils-qml)
+target_link_libraries(URLDispatcherTestExec PRIVATE
+    lomiriutils
+    Qt::Core
+    Qt::DBus
+    Qt::Qml
+    Qt::Test
+)
 install(TARGETS URLDispatcherTestExec
     DESTINATION "${SHELL_PRIVATE_FULL_LIBEXECDIR}/tests/plugins/Utils"
 )
 add_lomiri_unittest(URLDispatcher dbus-test-runner
     ARG_PREFIX "--parameter"
     ARGS --task $<TARGET_FILE:URLDispatcherTestExec>
-    ENVIRONMENT LD_LIBRARY_PATH=${CMAKE_BINARY_DIR}/plugins/Utils
 )

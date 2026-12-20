@@ -1,12 +1,14 @@
-include_directories(
-    ${CMAKE_SOURCE_DIR}/plugins/GlobalShortcut
-    ${CMAKE_CURRENT_BINARY_DIR}
-    )
+add_executable(GlobalShortcutTestExec GlobalShortcutTest.cpp)
 
-add_definitions(-DTEST_DIR="plugins/GlobalShortcut")
+target_compile_definitions(GlobalShortcutTestExec PRIVATE TEST_DIR="plugins/GlobalShortcut")
 
-add_executable(GlobalShortcutTestExec GlobalShortcutTest.cpp ${CMAKE_SOURCE_DIR}/plugins/GlobalShortcut/globalshortcut.cpp)
-target_link_libraries(GlobalShortcutTestExec Qt5::Test Qt5::Quick ${Qt5Quick_LIBRARIES} GlobalShortcut-qml)
+target_link_libraries(GlobalShortcutTestExec PRIVATE
+    globalshortcutplugin
+    lomiri-paths
+    Qt::Test
+    Qt::Quick
+)
+
 install(TARGETS GlobalShortcutTestExec
     DESTINATION "${SHELL_PRIVATE_FULL_LIBEXECDIR}/tests/plugins/GlobalShortcut"
 )
@@ -14,6 +16,6 @@ install(FILES shortcut.qml
     DESTINATION "${SHELL_APP_FULL_DIR}/tests/plugins/GlobalShortcut"
 )
 add_lomiri_uitest(GlobalShortcut GlobalShortcutTestExec
-        DEPENDS GlobalShortcut-qml
+        DEPENDS globalshortcutplugin
         ENVIRONMENT LD_LIBRARY_PATH=${CMAKE_BINARY_DIR}/plugins/GlobalShortcut
 )

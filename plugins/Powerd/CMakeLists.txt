@@ -1,17 +1,16 @@
-include_directories(
-    ${GIO_INCLUDE_DIRS}
+qt_add_qml_module(powerdplugin
+    URI Powerd
+    VERSION 0.1
+    PLUGIN_TARGET powerdplugin
+    SOURCES
+        plugin.cpp
+        Powerd.cpp
 )
 
-add_definitions(-DSM_BUSNAME=systemBus)
+target_link_libraries(powerdplugin PRIVATE
+    PkgConfig::GIO
+    Qt::DBus
+    Qt::Qml
+)
 
-add_library(Powerd-qml MODULE
-    plugin.cpp
-    Powerd.cpp
-    )
-
-target_link_libraries(Powerd-qml
-    Qt5::DBus Qt5::Qml
-    ${GIO_LDFLAGS}
-    )
-
-add_lomiri_plugin(Powerd 0.1 Powerd TARGETS Powerd-qml)
+install_qml_module(powerdplugin DESTINATION ${SHELL_INSTALL_QML})

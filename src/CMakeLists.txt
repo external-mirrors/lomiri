@@ -1,34 +1,6 @@
 add_subdirectory(liblomiri-private)
 
-pkg_check_modules(CONNECTIVITY REQUIRED lomiri-connectivity-qt1)
-pkg_check_modules(GSETTINGS_QT REQUIRED gsettings-qt)
-
-include_directories(
-    SYSTEM
-    ${Qt5Gui_PRIVATE_INCLUDE_DIRS}
-    ${Qt5Quick_PRIVATE_INCLUDE_DIRS}
-    ${GSETTINGS_QT_INCLUDE_DIRS}
-    ${CONNECTIVITY_INCLUDE_DIRS}
-    ${QTMIRSERVER_INCLUDE_DIRS}
-    ${MIROIL_INCLUDE_DIRS}
-    ${DEVICEINFO_INCLUDE_DIRS}
-)
-
-include_directories(
-    ${liblomiri-private_SOURCE_DIR}
-)
-
-file(GLOB_RECURSE QML_FILES
-    ${CMAKE_SOURCE_DIR}/qml/*
-    ${CMAKE_SOURCE_DIR}/tests/*.qml
-    ${CMAKE_SOURCE_DIR}/tests/*.js
-    ${CMAKE_SOURCE_DIR}/tests/*.jpg
-    ${CMAKE_SOURCE_DIR}/tests/*.png
-    ${CMAKE_SOURCE_DIR}/tests/*.sci
-    ${CMAKE_SOURCE_DIR}/tests/*.svg
-)
-
-set(SOURCE_FILES
+add_executable(${SHELL_APP}
     ApplicationArguments.cpp
     main.cpp
     CachingNetworkManagerFactory.cpp
@@ -38,31 +10,28 @@ set(SOURCE_FILES
     UnixSignalHandler.cpp
     DebuggingController.cpp
     WindowManagementPolicy.cpp
-    ${QML_FILES} # This is to make qml and image files appear in the IDE's project tree
 )
 
-pkg_check_modules(SYSTEMD REQUIRED libsystemd)
-
-include_directories(
-    ${SYSTEMD_INCLUDE_DIRS}
-)
-
-add_executable(${SHELL_APP} ${SOURCE_FILES})
-
-target_link_libraries(${SHELL_APP}
-    Qt5::DBus Qt5::Gui Qt5::Qml Qt5::Quick Qt5::Test
-    ${GSETTINGS_QT_LDFLAGS}
-    ${QTMIRSERVER_LDFLAGS}
-    ${SYSTEMD_LDFLAGS}
-    ${Intl_LIBRARIES}
-    ${MIROIL_LDFLAGS}
-    ${DEVICEINFO_LDFLAGS}
-    LomiriGestures
-    lomiri-connectivity-qt1
+target_link_libraries(${SHELL_APP} PRIVATE
+    lomiri-paths
     lomiri-private
+    Intl::Intl
+    PkgConfig::APPLICATION_API
+    PkgConfig::CONNECTIVITY
+    PkgConfig::DEVICEINFO
+    PkgConfig::GSETTINGS_QT
+    PkgConfig::LIBSYSTEMD
+    PkgConfig::LOMIRIGESTURES
+    PkgConfig::QTMIRSERVER
+    Qt::DBus
+    Qt::Gui
+    Qt::GuiPrivate
+    Qt::Qml
+    Qt::Quick
+    Qt::QuickPrivate
+    Qt::Test
 )
 
-# install binaries
-install(TARGETS ${SHELL_APP}
-     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-     )
+target_link_libraries(${SHELL_APP} PRIVATE PkgConfig::MIROIL)
+
+install(TARGETS ${SHELL_APP} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

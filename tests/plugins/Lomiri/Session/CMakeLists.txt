@@ -8,17 +8,6 @@ make_dbus_class(LightDMSession org.freedesktop.DisplayManager.Session)
 make_dbus_class(LogindManager org.freedesktop.login1.Manager)
 make_dbus_class(LogindSession org.freedesktop.login1.Session)
 
-include_directories(
-    ${CMAKE_CURRENT_BINARY_DIR}
-    ${CMAKE_SOURCE_DIR}/plugins/Lomiri/Session
-    ${liblomiri-private_SOURCE_DIR}
-    ${GLIB_INCLUDE_DIRS}
-)
-
-add_definitions(-DSM_BUSNAME=sessionBus)
-add_definitions(-DSRCDIR="${CMAKE_CURRENT_SOURCE_DIR}")
-add_definitions(-DSESSION_TESTING)
-
 ### LightDMServer
 add_executable(LightDMServer
     ${CMAKE_CURRENT_BINARY_DIR}/LightDMSessionAdaptor.cpp
@@ -28,7 +17,10 @@ add_executable(LightDMServer
     LogindServer.cpp
     server.cpp
 )
-target_link_libraries(LightDMServer Qt5::Core Qt5::DBus)
+target_include_directories(LightDMServer PRIVATE
+    ${CMAKE_CURRENT_BINARY_DIR}
+)
+target_link_libraries(LightDMServer PRIVATE Qt::Core Qt::DBus)
 install(TARGETS LightDMServer
     DESTINATION "${SHELL_PRIVATE_FULL_LIBEXECDIR}/tests/plugins/Lomiri/Session"
     )
@@ -37,9 +29,7 @@ install(TARGETS LightDMServer
 add_library(SessionBackendTestPreload SHARED
     preload.c
 )
-target_link_libraries(SessionBackendTestPreload
-    ${GLIB_LIBRARIES}
-    )
+target_link_libraries(SessionBackendTestPreload PRIVATE PkgConfig::GLIB)
 install(TARGETS SessionBackendTestPreload
     DESTINATION "${SHELL_PRIVATE_FULL_LIBEXECDIR}/tests/plugins/Lomiri/Session"
     )
@@ -49,11 +39,17 @@ add_executable(sessionbackendtestExec
     sessionbackendtest.cpp
     ${CMAKE_SOURCE_DIR}/plugins/Lomiri/Session/dbuslomirisessionservice.cpp
 )
-target_link_libraries(sessionbackendtestExec
+target_include_directories(sessionbackendtestExec PRIVATE
+    ${CMAKE_SOURCE_DIR}/plugins/Lomiri/Session
+)
+target_link_libraries(sessionbackendtestExec PRIVATE
     lomiri-private
-    ${GLIB_LIBRARIES}
-    )
-target_link_libraries(sessionbackendtestExec Qt5::Test Qt5::Core Qt5::Qml Qt5::DBus)
+    PkgConfig::GLIB
+    Qt::Core
+    Qt::DBus
+    Qt::Qml
+    Qt::Test
+)
 install(TARGETS sessionbackendtestExec
     DESTINATION "${SHELL_PRIVATE_FULL_LIBEXECDIR}/tests/plugins/Lomiri/Session"
 )
@@ -63,6 +59,7 @@ add_lomiri_unittest(SessionBackend dbus-test-runner
                 XDG_SESSION_PATH=/session XDG_SESSION_ID=2
     ARG_PREFIX "--parameter"
     ARGS
+        --bus-type both
         --task $<TARGET_FILE:LightDMServer>
         --task-name server
         --ignore-return

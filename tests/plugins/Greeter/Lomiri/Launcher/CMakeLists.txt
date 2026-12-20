@@ -1,15 +1,3 @@
-include_directories(
-    ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_CURRENT_BINARY_DIR}
-    ${CMAKE_SOURCE_DIR}/plugins/AccountsService
-    ${CMAKE_SOURCE_DIR}/plugins/Greeter/Lomiri/Launcher
-    ${liblomiri-private_SOURCE_DIR}
-    )
-
-add_definitions(-DSM_BUSNAME=sessionBus)
-add_definitions(-DTEST_DIR="plugins/Greeter/Lomiri/Launcher")
-
-### LauncherModelASTest
 add_executable(launchermodelastestExec
     launchermodelastest.cpp
     ${CMAKE_SOURCE_DIR}/plugins/AccountsService/AccountsServiceDBusAdaptor.cpp
@@ -17,17 +5,29 @@ add_executable(launchermodelastestExec
     ${CMAKE_SOURCE_DIR}/plugins/Greeter/Lomiri/Launcher/launcheritem.cpp
     ${CMAKE_SOURCE_DIR}/plugins/Greeter/Lomiri/Launcher/quicklistmodel.cpp
     ${CMAKE_SOURCE_DIR}/plugins/Greeter/Lomiri/Launcher/quicklistentry.cpp
-    ${CMAKE_SOURCE_DIR}/include/lomiri/shell/launcher/LauncherItemInterface.h
-    ${CMAKE_SOURCE_DIR}/include/lomiri/shell/launcher/LauncherModelInterface.h
-    ${CMAKE_SOURCE_DIR}/include/lomiri/shell/launcher/QuickListModelInterface.h
-    ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/ApplicationManagerInterface.h
-    ${APPLICATION_API_INCLUDEDIR}/lomiri/shell/application/ApplicationInfoInterface.h
     )
-target_link_libraries(launchermodelastestExec
+
+target_include_directories(launchermodelastestExec PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_SOURCE_DIR}/plugins/AccountsService
+    ${CMAKE_SOURCE_DIR}/plugins/Greeter/Lomiri/Launcher
+)
+
+target_compile_definitions(launchermodelastestExec PRIVATE TEST_DIR="plugins/Greeter/Lomiri/Launcher")
+
+target_link_libraries(launchermodelastestExec PRIVATE
+    lomiri-paths
     lomiri-private
-    ${GSETTINGS_QT_LDFLAGS}
-    Qt5::Test Qt5::Core Qt5::DBus Qt5::Gui Qt5::Qml
-    )
+    lomiri-shell-application
+    lomiri-shell-launcher
+    PkgConfig::GSETTINGS_QT
+    Qt::Core
+    Qt::DBus
+    Qt::Gui
+    Qt::Qml
+    Qt::Test
+)
+
 add_dependencies(launchermodelastestExec mock-server)
 install(TARGETS launchermodelastestExec
     DESTINATION "${SHELL_PRIVATE_FULL_LIBEXECDIR}/tests/plugins/Greeter/Lomiri/Launcher"
@@ -35,6 +35,7 @@ install(TARGETS launchermodelastestExec
 add_lomiri_unittest(LauncherModelAS dbus-test-runner
     ARG_PREFIX "--parameter"
     ARGS
+        --bus-type both
         --task $<TARGET_FILE:mock-server>
         --ignore-return
         --task $<TARGET_FILE:launchermodelastestExec>

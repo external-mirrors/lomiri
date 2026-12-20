@@ -1,4 +1,11 @@
+pkg_check_modules(QTDBUSTEST REQUIRED IMPORTED_TARGET libqtdbustest-1 libqtdbusmock-1)
+
+if(NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm|aarch64)")
+    pkg_check_modules(MOUSETOUCHADAPTOR_LIBS REQUIRED IMPORTED_TARGET x11 xcb xi)
+endif()
+
 include(QmlTest)
+include(QtUtils)
 
 # QML tests that do not require graphical capabilities.
 add_meta_test(unittests)
@@ -121,11 +128,6 @@ function(add_lomiri_qmltest PATH COMPONENT_NAME)
     )
 endfunction()
 
-# add a graphical qml benchmark
-function(add_lomiri_qmlbenchmark PATH COMPONENT_NAME ITERATIONS)
-    add_lomiri_qmltest(${PATH} ${COMPONENT_NAME} ITERATIONS ${ITERATIONS} ${ARGN})
-endfunction()
-
 # add files needed for qml tests, just here for better alignment with add_lomiri_qmltest
 function(add_lomiri_qmltest_data PATH COMPONENT_NAME)
     add_qml_test_data("${PATH}" "${COMPONENT_NAME}")
@@ -151,5 +153,4 @@ install(DIRECTORY data graphics
 add_subdirectory(plugins)
 add_subdirectory(qmltests)
 add_subdirectory(whitespace)
-add_subdirectory(imports)
 add_subdirectory(copyright)

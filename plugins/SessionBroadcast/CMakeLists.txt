@@ -1,14 +1,16 @@
-include_directories(${GLIB_INCLUDE_DIRS})
-add_definitions(-DSM_BUSNAME=systemBus)
+qt_add_qml_module(sessionbroadcastplugin
+    URI SessionBroadcast
+    VERSION 0.1
+    PLUGIN_TARGET sessionbroadcastplugin
+    SOURCES
+        plugin.cpp
+        SessionBroadcast.cpp
+)
 
-add_library(SessionBroadcast-qml MODULE
-    SessionBroadcast.cpp
-    plugin.cpp
-    )
+target_link_libraries(sessionbroadcastplugin PRIVATE
+    PkgConfig::GLIB
+    Qt::DBus
+    Qt::Qml
+)
 
-target_link_libraries(SessionBroadcast-qml
-    Qt5::DBus Qt5::Qml
-    ${GLIB_LIBRARIES}
-    )
-
-add_lomiri_plugin(SessionBroadcast 0.1 SessionBroadcast TARGETS SessionBroadcast-qml)
+install_qml_module(sessionbroadcastplugin DESTINATION ${SHELL_INSTALL_QML})

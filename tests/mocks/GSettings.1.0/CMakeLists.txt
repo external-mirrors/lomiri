@@ -1,19 +1,16 @@
-include_directories(
-  ${CMAKE_CURRENT_BINARY_DIR}
-  ${Qt5Core_INCLUDE_DIRS}
-  ${Qt5Quick_INCLUDE_DIRS}
+qt_add_qml_module(mockgsettingsplugin
+    URI GSettings
+    VERSION 1.0
+    PLUGIN_TARGET mockgsettingsplugin
+    SOURCES
+        fake_gsettings.cpp
+        plugin.cpp
 )
 
-set(GSettingsQML_SOURCES
-  fake_gsettings.cpp
-  plugin.cpp
+target_link_libraries(mockgsettingsplugin PRIVATE
+    Qt::Core
+    Qt::Qml
+    Qt::Quick
 )
 
-add_library(FakeGSettingsQml MODULE ${GSettingsQML_SOURCES})
-target_link_libraries(FakeGSettingsQml
-  ${Qt5Core_LIBRARIES}
-  ${Qt5Quick_LIBRARIES}
-  Qt5::Qml
-)
-
-add_lomiri_mock(GSettings 1.0 GSettings.1.0 TARGETS FakeGSettingsQml)
+install_qml_module(mockgsettingsplugin DESTINATION ${SHELL_INSTALL_QML}/mocks)

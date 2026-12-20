@@ -2,6 +2,10 @@
 # create the corresponding executable target.
 
 # These functions respect the global STDOUT_LOGGER and ARTIFACTS_DIR variables.
+set(QUIET_LOGGER OFF CACHE BOOL "Disable test output on stdout.")
+if(NOT QUIET_LOGGER)
+    set(STDOUT_LOGGER "-o" "-,txt")
+endif()
 
 # You can use those with cmake_parse_arguments
 # if you need to wrap and mangle arguments.
@@ -21,7 +25,6 @@ function(import_executables)
 
     foreach(NAME ${QMLTEST_UNPARSED_ARGUMENTS})
         if(NOT TARGET ${NAME})
-            add_executable(${NAME} IMPORTED GLOBAL)
             find_program(${NAME}_exe ${NAME})
 
             if(NOT QMLTEST_OPTIONAL AND NOT ${NAME}_exe)
@@ -29,6 +32,7 @@ function(import_executables)
             elseif(NOT ${NAME}_exe)
                 message(STATUS "Could not locate ${NAME}, skipping.")
             else()
+                add_executable(${NAME} IMPORTED GLOBAL)
                 set_target_properties(${NAME} PROPERTIES IMPORTED_LOCATION ${${NAME}_exe})
             endif()
         endif()

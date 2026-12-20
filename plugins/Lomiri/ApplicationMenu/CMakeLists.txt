@@ -1,19 +1,25 @@
-find_package(Qt5DBus REQUIRED)
+qt_add_dbus_adaptor(generated_srcs
+    com.lomiri.MenuRegistrar.xml
+    dbusapplicationmenuregistry.h
+    DBusApplicationMenuRegistry
+)
 
-include_directories(
+qt_add_qml_module(applicationmenuplugin
+    URI Lomiri.ApplicationMenu
+    VERSION 0.1
+    PLUGIN_TARGET applicationmenuplugin
+    SOURCES
+        applicationmenuregistry.cpp
+        dbusapplicationmenuregistry.cpp
+        plugin.cpp
+        ${generated_srcs}
+)
+
+target_include_directories(applicationmenuplugin PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${CMAKE_CURRENT_BINARY_DIR}
 )
 
-set(applicationMenu_SRCS
-    applicationmenuregistry.cpp
-    dbusapplicationmenuregistry.cpp
-    plugin.cpp)
+target_link_libraries(applicationmenuplugin PRIVATE Qt::DBus Qt::Qml)
 
-qt5_add_dbus_adaptor(applicationMenu_SRCS com.lomiri.MenuRegistrar.xml dbusapplicationmenuregistry.h DBusApplicationMenuRegistry)
-
-add_library(ApplicationMenu-qml MODULE ${applicationMenu_SRCS})
-
-target_link_libraries(ApplicationMenu-qml Qt5::DBus Qt5::Qml)
-
-add_lomiri_plugin(Lomiri.ApplicationMenu 0.1 Lomiri/ApplicationMenu TARGETS ApplicationMenu-qml)
+install_qml_module(applicationmenuplugin DESTINATION ${SHELL_INSTALL_QML})

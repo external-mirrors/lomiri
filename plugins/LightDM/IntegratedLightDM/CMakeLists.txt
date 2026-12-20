@@ -1,33 +1,31 @@
-set(PLUGIN_CLASSNAME "IntegratedLightDM")
-
-add_definitions(-DINTEGRATED_LIGHTDM)
-
-foreach(include_directory ${QMLPLUGIN_INCLUDES})
-        list(APPEND RELATIVE_QMLPLUGIN_INCLUDES ../${include_directory})
-endforeach()
-
-include_directories(
-    . #QLightDM
-    ${QMLPLUGIN_INCLUDES}
-    ${liblomiri-private_SOURCE_DIR}
-    ${CMAKE_CURRENT_BINARY_DIR}
-)
-
 foreach(source_file ${QMLPLUGIN_SRC})
     list(APPEND RELATIVE_QMLPLUGIN_SRC ../${source_file})
 endforeach()
 
-add_library(IntegratedLightDM-qml MODULE
-    ${RELATIVE_QMLPLUGIN_SRC}
-    )
+qt_add_qml_module(integratedlightdmplugin
+    URI LightDM.IntegratedLightDM
+    VERSION 0.1
+    PLUGIN_TARGET integratedlightdmplugin
+    SOURCES ${RELATIVE_QMLPLUGIN_SRC}
+)
 
-target_link_libraries(IntegratedLightDM-qml
+target_include_directories(integratedlightdmplugin PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_SOURCE_DIR}/plugins/Utils
+)
+
+target_compile_definitions(integratedlightdmplugin PRIVATE INTEGRATED_LIGHTDM)
+
+target_link_libraries(integratedlightdmplugin PRIVATE
+    lomiri-paths
     integratedLightDM
     lomiri-private
-    ${LIBUSERMETRICSOUTPUT_LDFLAGS}
-    Qt5::DBus Qt5::Gui Qt5::Qml
-    )
+    PkgConfig::LIBUSERMETRICSOUTPUT
+    Qt::DBus
+    Qt::Gui
+    Qt::Qml
+)
 
-add_lomiri_plugin(IntegratedLightDM 0.1 LightDM/IntegratedLightDM TARGETS IntegratedLightDM-qml)
+install_qml_module(integratedlightdmplugin DESTINATION ${SHELL_INSTALL_QML})
 
 add_subdirectory(liblightdm)
