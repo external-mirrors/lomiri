@@ -1,6 +1,709 @@
+2026-12-20 Mike Gabriel
+
+        * Release 0.6.90 (HEAD -> main, tag: 0.6.90)
+
+2026-12-20 Marius Gripsgard
+
+        * Merge branch 'personal/henrikschnor/cmake-cleanup' into 'main'
+          (9827190c5)
+
+2026-11-16 Henrik Schnor
+
+        * debian: update after cmake refactor (feab9aa2b)
+
+2026-12-19 Henrik Schnor
+
+        * Remove the menutool (ccd313530)
+        * Update clickable.yaml for 26.04, sync dependencies with
+          debian/control (f4a4e5b9a)
+
+2026-11-16 Henrik Schnor
+
+        * CMake: mostly stylistic changes (17e9d5d77)
+
+2026-11-14 Henrik Schnor
+
+        * CMake: build QML modules with qt_add_qml_module() (2cfa895e9)
+
+2026-11-12 Henrik Schnor
+
+        * CMake: reorganize/modernize top-level CMakeLists.txt (80ad590f0)
+        * CMake: use target_compile_definitions() (1b43e6f40)
+
+2026-11-11 Henrik Schnor
+
+        * CMake: use target_include_directories() (da08bb00f)
+        * Remove SM_BUSNAME system/session bus switch (568fab113)
+
+2026-11-09 Henrik Schnor
+
+        * CMake: update target_link_libraries() with imported targets
+          (5c2700499)
+        * CMake: add lomiri-shell-application/lomiri-shell-launcher object
+          libs (0e4ed6bdb)
+        * CMake: bump minimum version to 3.28 (a5669c5f7)
+        * CMake: find dependencies in the top-level CMakeLists.txt
+          (228a05592)
+
+2026-11-08 Henrik Schnor
+
+        * CMake: remove unused code (bfca35693)
+
+2026-12-19 Zahid Dewan
+
+        * Translated using Weblate (Bengali (Bangladesh)) (7cbe86847)
+
+2026-12-19 Hosted Weblate user 151872
+
+        * Translated using Weblate (Japanese) (d72b3732d)
+
+2026-12-18 Daniel Frost
+
+        * Translated using Weblate (German) (aac5d7874)
+
+2026-12-18 Marius Gripsgard
+
+        * Merge branch 'personal/henrikschnor/hardware-buttons-camera' into
+          'main' (5e74e96bf)
+
+2026-12-14 Henrik Schnor
+
+        * PhysicalKeysMapper: reduce power button long-press duration
+          (1a886b4db)
+        * PhysicalKeysMapper: don't handle volume keys when camera app is
+          focused (1969de958)
+
+2026-12-18 Marius Gripsgard
+
+        * Merge branch 'personal/fredldotme/desktop-mode-mir2-regressions2'
+          into 'main' (051d9141a)
+
+2026-12-05 Alfred Neumayer
+
+        * qml/Stage: Fix PIN/password being passed through lock screen
+          (7bf78a56e)
+
+2026-12-04 Alfred Neumayer
+
+        * plugins/Cursor: Lock maximum pointer size at 24x24 logical pixels
+          (5ff26c455)
+
+2026-12-18 Zahid Dewan
+
+        * Translated using Weblate (Bengali (Bangladesh)) (347ea751c)
+
+2026-12-18 Hosted Weblate user 151872
+
+        * Translated using Weblate (Japanese) (31be0c21d)
+
+2026-12-16 Marius Gripsgard
+
+        * Merge branch 'personal/fredldotme/desktop-mode-mir2-regressions'
+          into 'main' (b639c6d89)
+
+2026-12-06 Alfred Neumayer
+
+        * qml: Fix moving windows from internal to external screen on nested
+          Mir 2 (f0a56e3ac)
+
+2026-12-01 Alfred Neumayer
+
+        * qml/Stage: Fix internal tablet screen shown as a
+          ScreenAndWorkspaces (a7a25d24c)
+
+2026-12-16 bittin1ddc447d824349b2
+
+        * Translated using Weblate (Swedish) (3161acc9e)
+
+2026-12-16 Heimen Stoffels
+
+        * Translated using Weblate (Dutch) (79d1dacd1)
+
+2026-12-15 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (c6c5950e2)
+
+2026-12-16 Andi Chandler
+
+        * Translated using Weblate (English (United Kingdom)) (792d6f76f)
+
+2026-12-15 Hosted Weblate
+
+        * Update translation files (defa625ef)
+
+2026-12-15 Ratchanan Srirattanamet
+
+        * po/: update .pot translation template file (71e3de444)
+
+2026-12-07 Soleil
+
+        * Translated using Weblate (Turkish) (9bcb79912)
+
+2026-12-07 NotKit
+
+        * Merge branch 'personal/mariogrip/fixwindow' into 'main' (c342d9324)
+
+2026-11-15 TheKit
+
+        * WindowStateSaver: save the last good state, not the current one
+          (16c45e2b1)
+
+2026-12-01 TheKit
+
+        * WindowStateStorage: clear window states saved by older versions
+          (910dc58f6)
+
+2026-12-06 Soleil
+
+        * Translated using Weblate (Turkish) (4079cad52)
+
+2026-12-06 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/outatime/flatten-distro-name-strings' into
+          'main' (ad522e851)
+
+2026-11-30 Grzegorz Szymaszek
+
+        * Flatten distro name strings (fa118cce8)
+
+2026-12-03 Marius Gripsgard
+
+        * Merge branch 'personal/henrikschnor/mir-2-32' into 'main'
+          (f10e4185d)
+
+2026-12-03 Henrik Schnor
+
+        * Add compatibility with Mir 2.32 (4620c8583)
+
+2026-11-29 Mike Gabriel
+
+        * Merge branch 'personal/henrikschnor/spread-aspect-ratio' into
+          'main' (c6543710b)
+
+2026-11-20 Henrik Schnor
+
+        * spread: use screen aspect ratio for preview size (036d0c6fe)
+
+2026-11-29 bittin1ddc447d824349b2
+
+        * Translated using Weblate (Swedish) (feda2bd84)
+
+2026-11-28 Mike Gabriel
+
+        * Merge branch 'personal/azkali/multiscreen-pointer' into 'main'
+          (920c1e689)
+
+2026-10-01 azkali
+
+        * Cursor: let the pointer move between screens (72769dab4)
+
+2026-11-28 Mike Gabriel
+
+        * Merge branch 'personal/azkali/multiscreen-focus-active' into 'main'
+          (8a67cc5e9)
+
+2026-10-18 azkali
+
+        * tests/mocks: fix test_greeterModeDispatchesURL setting screen
+          active and primary (c58a48a19)
+
+2026-10-01 azkali
+
+        * Greeter: follow the active screen (8d3703a97)
+
+2026-11-24 Daniel Frost
+
+        * Translated using Weblate (German) (51a733209)
+
+2026-11-23 Grzegorz Szymaszek
+
+        * Translated using Weblate (Polish) (d69afa1af)
+        * Translated using Weblate (Polish) (52d4b21ba)
+
+2026-11-23 Mike Gabriel
+
+        * Merge branch 'personal/kugiigi1/fixPanelDropShadow' into 'main'
+          (27df6ee2b)
+
+2026-10-31 Kugi Eusebio
+
+        * Corrected asset paths (85cdf3e6e)
+
+2026-11-18 Marius Gripsgard
+
+        * Merge branch 'personal/mariogrip/drop-mir1' into 'main' (e18777d97)
+        * Drop Mir 1 support (72e74ed1a)
+
+2026-11-17 Marius Gripsgard
+
+        * Merge branch 'personal/sunweaver/lomiri-qt5-mir2' into 'main'
+          (1335313da)
+
+2026-11-16 Mike Gabriel
+
+        * d/control: Prefer lomiri-qt5-mir2 over lomiri-qt5-mir1. (b9351352e)
+
+2026-11-16 Marius Gripsgard
+
+        * Merge branch 'personal/notkit/mir2-scaling' into 'main' (921d150b9)
+
+2026-11-09 TheKit
+
+        * DisplayConfigurationStorage: skip displays without an identity
+          (b72f0b609)
+
+2026-11-07 TheKit
+
+        * Greeter: scale infographic dots with the device pixel ratio
+          (f6231a2fc)
+        * Stage/Splash: size the splash image in logical pixels (ecf6f34e7)
+        * Panel: convert deviceinfo panel height and cutouts to logical
+          pixels (64ea2d0f2)
+        * data/systemd-user: drop GRID_UNIT_PX from the Mir 2 session
+          (669c718a6)
+
+2026-11-16 Marius Gripsgard
+
+        * Merge branch 'personal/fredldotme/m2om1-conflicting-env-vars' into
+          'main' (42875a469)
+
+2026-11-15 Alfred Neumayer
+
+        * data/lomiri-greeter-wrapper: Set LSC_SESSION_NAME & unset Mir 1
+          variables (b06666b5f)
+        * data: Switch QT QPA to wayland-egl in Greeter's env (f98842747)
+        * qml: Make OSK not overlap with focused app by resizing the app's
+          window (c81a42eba)
+        * data/systemd-user: Export "lomiri" Qt platform theme (eb35a0824)
+        * data: Drop LEGACY_MIR detection (387c994c5)
+
+2026-10-29 Alfred Neumayer
+
+        * data/systemd-user: Address review comments (9fc0d3daf)
+        * data: Use proper systemctl commands to handle end of a Greeter
+          session (49c1e33d5)
+
+2026-11-13 TheKit
+
+        * data: pass lightdm's session name to the system compositor on Mir 2
+          (f12d931b7)
+
+2026-10-26 Alfred Neumayer
+
+        * data: Check for Mir1/2 use without querying dpkg (f45fdae93)
+
+2026-10-20 Alfred Neumayer
+
+        * data: Make the Greeter wrapper not set up an erroneous environment
+          on Mir 2 (754d26fd3)
+        * data/systemd-user: Make Mir 2 Lomiri shells connect to l-s-c over
+          Wayland (e41633d75)
+        * data/systemd-user: Avoid exporting Mir1-only variables on Mir2
+          (8a3d12b96)
+
+2026-11-14 Mike Gabriel
+
+        * Merge branch 'personal/henrikschnor/remove-dead-code' into 'main'
+          (29072ea80)
+
+2026-11-08 Henrik Schnor
+
+        * debian: update after dead code removal (b18028892)
+        * tests: remove unused mocks (0debbe295)
+        * Remove plugins/Lomiri/DownloadDaemonListener (09937028c)
+        * plugins/Wizard: remove Util/QtMir subdirectories (d4143b8e6)
+        * Remove touch emulation support from Lomiri (778318c19)
+
+2026-11-14 Nikolai Sinyov
+
+        * Translated using Weblate (Russian) (39e9e649d)
+
+2026-11-09 Grzegorz Szymaszek
+
+        * Translated using Weblate (Polish) (e908b8781)
+
+2026-11-03 Daniel Frost
+
+        * Translated using Weblate (Tibetan) (04b2ee723)
+        * Translated using Weblate (Tajik) (bf8847a49)
+
+2026-11-02 Khmelyauskas “JasonWalt Baba” Alexander
+
+        * Translated using Weblate (Tibetan) (26870fa35)
+        * Translated using Weblate (Tajik) (7f51f1bd2)
+
+2026-10-28 Serhii H
+
+        * Translated using Weblate (Ukrainian) (94a6025bb)
+
+2026-10-26 aimar orbe
+
+        * Translated using Weblate (Basque) (1e9f959ce)
+
+2026-10-23 Mike Gabriel
+
+        * Merge branch 'personal/henrikschnor/mir2-packaging' into 'main'
+          (80583f6c6)
+
+2026-10-21 Henrik Schnor
+
+        * debian: reorganize packages and add the mir2 flavor (bf384748e)
+
+2026-10-23 Henrik Schnor
+
+        * CMake: install all files packaged for Debian (531d8c516)
+
+2026-10-22 Henrik Schnor
+
+        * tests: ignore build* and .cache dirs in whitespace/copyright checks
+          (d264a3cc1)
+
+2026-10-20 Alagirisamy Rengaraj
+
+        * Translated using Weblate (Tamil) (8df3b8856)
+
+2026-10-22 Mike Gabriel
+
+        * Merge branch 'personal/henrikschnor/mir2-tests' into 'main'
+          (e0454712a)
+
+2026-10-19 Henrik Schnor
+
+        * debian: remove mir1test-dev dependency (a6bd566ea)
+        * tests/mocks: replace miral::Window with MirSurfaceInterface
+          internally (c5abef371)
+
+2026-10-22 Mike Gabriel
+
+        * Merge branch 'personal/henrikschnor/disable-mir-ssd' into 'main'
+          (390c1ecaf)
+
+2026-09-29 Henrik Schnor
+
+        * Disable Mir's internal decorations (4ee44683f)
+
+2026-10-21 Mike Gabriel
+
+        * Merge branch 'personal/jbicha/bye-autopilot' into 'main'
+          (95b40a6b7)
+
+2026-09-10 Jeremy Bícha
+
+        * debian: Adapt to autopilot tests removal (20b05a783)
+        * tests: Remove autopilot test (9587fc704)
+
+2026-10-19 Alagirisamy Rengaraj
+
+        * Translated using Weblate (Tamil) (27c3b0d5d)
+
+2026-10-14 bittin1ddc447d824349b2
+
+        * Translated using Weblate (Swedish) (5548e03d0)
+
+2026-10-17 Maxim Lopez
+
+        * Translated using Weblate (French) (2f63df932)
+
+2026-10-16 aimar orbe
+
+        * Translated using Weblate (Basque) (f74bd5983)
+
+2026-10-15 Mike Gabriel
+
+        * Merge branch 'personal/azkali/primary-screen' into 'main'
+          (ea744f5ce)
+
+2026-10-01 azkali
+
+        * ShellApplication: only activate the primary screen (a76d48447)
+
+2026-10-12 Alagirisamy Rengaraj
+
+        * Translated using Weblate (Tamil) (b44611aaf)
+
+2026-10-09 Alfred Neumayer
+
+        * Merge branch 'revert-a62f8084' into 'main' (fe38aa78f)
+
+2026-10-08 Muhammad
+
+        * Revert "Merge branch 'personal/muhammad/fractional-scaling' into
+          'main'" (5fc43d752)
+
+2026-10-09 Mike Gabriel
+
+        * Merge branch 'personal/muhammad/panelstate-fix' into 'main'
+          (b99b5c008)
+
+2026-10-06 Muhammad Asif
+
+        * Panel/Cutouts: Do not import PanelState (6ffa599de)
+
+2026-10-07 Maciej Sopyło
+
+        * Merge branch 'revert-68da0c93' into 'main' (3001c404c)
+
+2026-10-07 Mike Gabriel
+
+        * Revert "Merge branch '214_no-circle-on-first-day-of-month' into
+          'main'" (d0b136758)
+
+2026-10-06 Mike Gabriel
+
+        * Merge branch '214_no-circle-on-first-day-of-month' into 'main'
+          (68da0c93e)
+
+2026-10-02 Adam Havelka
+
+        * #214: reset counter so the circle appears first day of the month
+          (ad266b38d)
+
+2026-10-05 aimar orbe
+
+        * Translated using Weblate (Basque) (d78c75f18)
+
+2026-10-03 Ida Brenna
+
+        * Translated using Weblate (Norwegian Bokmål) (73cbed5d6)
+
+2026-10-03 aimar orbe
+
+        * Translated using Weblate (Basque) (0ec503a62)
+        * Translated using Weblate (Basque) (d196f828c)
+
+2026-10-02 aimar orbe
+
+        * Translated using Weblate (Basque) (83f20033c)
+
+2026-10-02 Mike Gabriel
+
+        * Merge branch 'fix-greeter-osk-margin' into 'main' (e268bb792)
+
+2026-10-02 Arpit Tripathi
+
+        * Shell: don't reserve left margin for launcher when it is not
+          visible (83f579bda)
+
+2026-10-02 Mike Gabriel
+
+        * Merge branch 'personal/kugiigi1/fullyHideTopPanelInFullscreen' into
+          'main' (d02d54572)
+
+2026-10-02 Kugi Eusebio
+
+        * Show panel first when fullscreen in
+          test_drag_applicationMenu_down_shows_menu (532ce7df9)
+        * Fully hide top panel instead of just visually (5f77ec141)
+
+2026-10-02 Mike Gabriel
+
+        * Merge branch 'personal/azkali/multiscreen-wallpaper' into 'main'
+          (9ee950bd8)
+
+2026-10-01 azkali
+
+        * Greeter: show the wallpaper on secondary screens (41c256564)
+
+2026-10-01 Mike Gabriel
+
+        * Merge branch 'personal/henrikschnor/qtmir-miroil' into 'main'
+          (fcac00b97)
+
+2026-09-26 Henrik Schnor
+
+        * miroil: use the miroil namespace (c38adb9b0)
+
+2026-09-28 Alagirisamy Rengaraj
+
+        * Translated using Weblate (Tamil) (a7ea92d84)
+
+2026-09-25 Heimen Stoffels
+
+        * Translated using Weblate (Dutch) (7f44adb1d)
+
+2026-10-01 aimar orbe
+
+        * Translated using Weblate (Basque) (74321479b)
+
+2026-09-24 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (716be774a)
+
+2026-09-24 Hosted Weblate
+
+        * Update translation files (acf48c884)
+
+2026-09-24 Alagirisamy Rengaraj
+
+        * Translated using Weblate (Tamil) (b46226350)
+
+2026-09-24 Mike Gabriel
+
+        * po/lomiri.pot: Update translation template (d113388f7)
+        * Merge branch 'main' into 'main' (bcc7de85a)
+
+2026-08-20 azkali
+
+        * tests: Skip invisible buttons in shutdown dialog tab cycling test
+          (59f2bd272)
+
+2026-08-03 azkali
+
+        * Add GSettings option enableRebootToRecovery to control reboot to
+          recovery visibility (5a0af913f)
+
+2024-11-09 Azkali Manad
+
+        * Add new deviceinfo configuration supportsRebootToRecovery for
+          reboot to recovery support (08768deb0)
+
+2024-07-25 Azkali Manad
+
+        * Add reboot to recovery option (b9e0c10b6)
+
+2026-09-24 Mike Gabriel
+
+        * Merge branch 'main_-_altTabFixes' into 'main' (4179d2377)
+
+2026-02-22 kugiigi
+
+        * Adjusted and added relevant test cases (086bfbb2f)
+        * Enable close button when hovering while alt tab is in progress
+          (e8a0693f1)
+
+2026-01-22 Kugi Eusebio
+
+        * Fixed #160 (f173fe430)
+        * Fixed #140 (26c83ea29)
+
+2026-09-23 Mike Gabriel
+
+        * Merge branch 'personal/lduboeuf/remove_sync-monitor' into 'main'
+          (0c2499651)
+
+2026-09-11 Lionel Duboeuf
+
+        * Wizard: Remove lomiri-sync-monitor.service (37fc03192)
+
+2026-09-23 Mike Gabriel
+
+        * Merge branch 'c++20' into 'main' (0a8537292)
+
+2025-03-13 Luca Weiss
+
+        * Build with C++20 (af632803c)
+
+2026-09-23 Mike Gabriel
+
+        * Merge branch 'configurable-sidestage-indicator-width' into 'main'
+          (fb7c04d70)
+
+2026-08-20 azkali
+
+        * CMakeLists.txt: Bump versioned dependency on lomiri-schemas to
+          >=0.1.13. (978bf5139)
+
+2026-09-01 azkali
+
+        * d/control: Bump versioned B-D/D on lomiri-schemas to >=0.1.13.
+          (4798828d9)
+
+2026-08-09 azkali
+
+        * Make side stage and indicator menu width configurable (b361a2d9d)
+
+2026-09-22 Mike Gabriel
+
+        * Merge branch 'personal/mariogrip/lomiri-launcher-api-move' into
+          'main' (8ab7da7c6)
+
+2026-08-29 Marius Gripsgard
+
+        * Depend on lomiri-notifications' interface header, drop the
+          shell-api pkg-config round-trip (83ba36c47)
+        * Launcher headers: drop the inert LOMIRI_API/SymbolExport.h
+          (76e829b12)
+
+2026-08-26 Marius Gripsgard
+
+        * Vendor the Launcher API headers instead of depending on lomiri-api
+          (3b1250eb4)
+
+2026-09-22 Alagirisamy Rengaraj
+
+        * Translated using Weblate (Tamil) (5567f77f2)
+
+2026-09-19 Temuri Doghonadze
+
+        * Translated using Weblate (Georgian) (d56dccbcd)
+
+2026-09-21 Alagirisamy Rengaraj
+
+        * Translated using Weblate (Tamil) (9f21f947f)
+
+2026-09-18 Alagirisamy Rengaraj
+
+        * Translated using Weblate (Tamil) (0812749bc)
+
+2026-09-17 Alagirisamy Rengaraj
+
+        * Translated using Weblate (Tamil) (aa60cf8aa)
+
+2026-09-18 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/sunweaver/greeter-no-qml-touch-compression'
+          into 'main' (beefa71bd)
+
+2026-09-09 Mike Gabriel
+
+        * data/lomiri-greeter-wrapper: Disable QML touch compression.
+          (05c1934d7)
+
+2026-09-15 Alagirisamy Rengaraj
+
+        * Translated using Weblate (Tamil) (e80de436f)
+
+2026-09-14 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (3856279c8)
+
+2026-09-11 Alagirisamy Rengaraj
+
+        * Translated using Weblate (Tamil) (7deff7fd9)
+
+2026-09-11 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/sunweaver/reproducible-builds' into 'main'
+          (33cb1cc04)
+
+2023-04-10 Vagrant Cascadian
+
+        * tests/plugins/Utils/CMakeLists.txt: Avoid embedding a randomized
+          HOME value. (ecc04e335)
+
+2026-09-08 ButterflyOfFire
+
+        * Translated using Weblate (Kabyle) (2aa244cf0)
+
+2026-09-09 Heimen Stoffels
+
+        * Translated using Weblate (Dutch) (b1e6fbccc)
+
+2026-09-09 libermax
+
+        * Translated using Weblate (French) (2db5c706f)
+
+2026-09-09 Ettore Atalan
+
+        * Translated using Weblate (German) (37ffd49ca)
+
+2026-09-08 Hosted Weblate
+
+        * Update translation files (fdba5843b)
+
 2026-09-08 Mike Gabriel
 
-        * Release 0.6.2 (HEAD -> main, tag: 0.6.2)
+        * Release 0.6.2 (4722c1fa5) (tag: 0.6.2)
         * po/lomiri.pot: Update translation template (176ac92cc)
         * Merge branch 'personal/muhammad/fractional-scaling' into 'main'
           (a62f8084a)

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.28)
-project(lomiri VERSION 0.6.2 LANGUAGES C CXX)
+project(lomiri VERSION 0.6.90 LANGUAGES C CXX)
 
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules)
 
