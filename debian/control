@@ -51,7 +51,7 @@ Build-Depends:
  libxcb1-dev [!arm64 !armhf],
  libxi-dev [!arm64 !armhf],
  licensecheck <!nocheck>,
- lomiri-schemas (>= 0.1.13~),
+ lomiri-schemas (>= 0.1.14~),
  lomiri-wallpapers <!nocheck>,
  pkgconf,
  python3-all:any <!nocheck>,
@@ -197,7 +197,7 @@ Description: Shell of the Lomiri Operating Environment (Mir 2)
 Package: lomiri-common
 Architecture: all
 Depends:
- lomiri-schemas (>= 0.1.13~),
+ lomiri-schemas (>= 0.1.14~),
  qttranslations5-l10n,
  ${misc:Depends},
 Breaks:
