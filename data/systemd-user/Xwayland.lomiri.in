@@ -37,14 +37,6 @@ if [ "$HAS_XWAYLAND_SHM" = "0" ]; then
     fi
 fi
 
-# Also use shm mode for the PDK
-if [ -e /run/mir_socket ]; then
-    case $(systemd-detect-virt --vm) in
-    qemu|kvm)
-        ARGS="$ARGS -shm"
-    esac
-fi
-
 # Suppress debug output by default
 # Some OpenGL ES drivers cannot handle certain color
 # formats and print GL errors on every redraw.
