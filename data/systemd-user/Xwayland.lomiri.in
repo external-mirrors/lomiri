@@ -46,4 +46,13 @@ if [ -e /run/mir_socket ]; then
     esac
 fi
 
+# Suppress debug output by default
+# Some OpenGL ES drivers cannot handle certain color
+# formats and print GL errors on every redraw.
+# Let's not overload systemd-journald with those.
+# Developers can turn suppression off via:
+# dbus-update-activation-environment --systemd "XWAYLAND_DEBUG=1"
+# followed by: systemctl --user restart lomiri-full-greeter
+[ -z "$XWAYLAND_DEBUG" ] && exec 2>/dev/null
+
 exec @XWAYLAND_BIN@ $@ $ARGS
