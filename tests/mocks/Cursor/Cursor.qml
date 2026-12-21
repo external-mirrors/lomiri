@@ -15,7 +15,6 @@
  */
 
 import QtQuick 2.15
-import UInput 0.1
 
 Canvas {
     id: root
@@ -59,24 +58,5 @@ Canvas {
         ctx.fill();
         ctx.stroke();
         ctx.restore();
-    }
-
-    Connections {
-        target: UInput
-        function onMouseMoved() {
-            var newX = root.x;
-            newX += dx;
-            if (newX < 0) newX = 0;
-            else if (newX >= parent.width) newX = parent.width-1;
-
-            var newY = root.y;
-            newY += dy;
-            if (newY < 0) newY = 0;
-            else if (newY >= parent.height) newY = parent.height-1;
-
-            root.x = newX;
-            root.y = newY;
-            root.mouseMoved();
-        }
     }
 }

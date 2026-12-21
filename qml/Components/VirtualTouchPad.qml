@@ -15,9 +15,11 @@
  */
 
 import QtQuick 2.15
+import QtQuick.Window 2.2
 import QtQuick.Layouts 1.1
 import Lomiri.Components 1.3
 import Qt.labs.settings 1.0
+import AccountsService 0.1
 import Aethercast 1.0
 import UInput 0.1
 import "../Components"
@@ -26,7 +28,11 @@ Item {
     id: root
 
     property bool oskEnabled: false
+    readonly property bool buttonsEnabled: AccountsService.virtualTouchpadButtons
+    readonly property real touchpadHeight: buttonsEnabled ? buttonRow.y : height
     property bool showRotateButton: false
+    property bool leftPressed: false
+    property bool rightPressed: false
 
     signal rotate
 
@@ -35,12 +41,20 @@ Item {
     }
 
     Component.onCompleted: {
-        UInput.createMouse();
+        createTouchpad();
         if (!settings.touchpadTutorialHasRun) {
             root.runTutorial()
         }
     }
-    Component.onDestruction: UInput.removeMouse()
+    Component.onDestruction: UInput.removeTouchpad()
+
+    // When the touchpad size changes (e.g. when rotating the device), we need
+    // to recreate the touchpad. Qt.callLater() deduplicates the calls.
+    onWidthChanged: Qt.callLater(createTouchpad)
+    onTouchpadHeightChanged: Qt.callLater(createTouchpad)
+    function createTouchpad() {
+        UInput.createTouchpad(touchPadArea.width, root.touchpadHeight, Screen.pixelDensity);
+    }
 
     function runTutorial() {
         // If the tutorial animation is started too early, e.g. in Component.onCompleted,
@@ -62,161 +76,93 @@ Item {
         onTriggered: root.runTutorial();
     }
 
-    readonly property bool pressed: point1.pressed || point2.pressed || leftButton.pressed || rightButton.pressed
-
     property var settings: Settings {
         objectName: "virtualTouchPadSettings"
         property bool touchpadTutorialHasRun: false
-        property bool oskEnabled: true
     }
 
     MultiPointTouchArea {
+        id: touchPadArea
         objectName: "touchPadArea"
         anchors.fill: parent
         enabled: !tutorial.running || tutorial.paused
+        // Recognize up to 5 fingers with fixed positions in this list
+        touchPoints: [TouchPoint {}, TouchPoint {}, TouchPoint {}, TouchPoint {}, TouchPoint {}]
+        maximumTouchPoints: 5
 
-        // FIXME: Once we have Qt DPR support, this should be Qt.styleHints.startDragDistance
-        readonly property int clickThreshold: internalGu * 0.5
-        property bool isClick: false
-        property bool isDoubleClick: false
-        property bool isDrag: false
-
-        onPressed: {
-            if (tutorial.paused) {
-                tutorial.resume();
+        onTouchUpdated: {
+            if (tutorial.running) {
+                if (tutorial.paused) {
+                    tutorial.resume();
+                }
                 return;
             }
-
-            // If double-tapping *really* fast, it could happen that we end up having only point2 pressed
-            // Make sure we check for both combos, only point1 or only point2
-            if (((point1.pressed && !point2.pressed) || (!point1.pressed && point2.pressed))
-                    && clickTimer.running) {
-                clickTimer.stop();
-                UInput.pressMouse(UInput.ButtonLeft)
-                isDoubleClick = true;
+            // The touch area handles both taps on the actual touchpad area and
+            // taps on the virtual left/right buttons. The data is forwarded as
+            // JSON (QVariantList) since we'd otherwise need private headers.
+            const points = [];
+            let left = false;
+            let right = false;
+            for (let i = 0; i < touchPadArea.touchPoints.length; i++) {
+                const tp = touchPadArea.touchPoints[i];
+                const onButton = tp.pressed && root.buttonsEnabled && tp.startY >= root.touchpadHeight;
+                if (onButton) {
+                    if (tp.startX < root.width / 2) {
+                        left = true;
+                    } else {
+                        right = true;
+                    }
+                }
+                // Touch points on the emulated physical buttons are not relevant
+                // for the touchpad area, so report them as not pressed.
+                points.push({ pressed: tp.pressed && !onButton, x: tp.x, y: tp.y });
             }
-            isClick = true;
+            root.leftPressed = left;
+            root.rightPressed = right;
+            UInput.updateTouchpad(points, left, right);
         }
+    }
 
-        onUpdated: {
-            switch (touchPoints.length) {
-            case 1:
-                moveMouse(touchPoints);
-                return;
-            case 2:
-                scroll(touchPoints);
-                return;
-            }
-        }
-
-        onReleased: {
-            if (isDoubleClick || isDrag) {
-                UInput.releaseMouse(UInput.ButtonLeft)
-                isDoubleClick = false;
-            }
-            if (isClick) {
-                clickTimer.scheduleClick(point1.pressed ? UInput.ButtonRight : UInput.ButtonLeft)
-            }
-            isClick = false;
-            isDrag = false;
-        }
-
-        Timer {
-            id: clickTimer
-            repeat: false
-            interval: 200
-            property int button: UInput.ButtonLeft
-            onTriggered: {
-                UInput.pressMouse(button);
-                UInput.releaseMouse(button);
-            }
-            function scheduleClick(button) {
-                clickTimer.button = button;
-                clickTimer.start();
-            }
-        }
-
-        function moveMouse(touchPoints) {
-            var tp = touchPoints[0];
-            if (isClick &&
-                    (Math.abs(tp.x - tp.startX) > clickThreshold ||
-                     Math.abs(tp.y - tp.startY) > clickThreshold)) {
-                isClick = false;
-                isDrag = true;
-            }
-
-            UInput.moveMouse(tp.x - tp.previousX, tp.y - tp.previousY);
-        }
-
-        function scroll(touchPoints) {
-            var dh = 0;
-            var dv = 0;
-            var tp = touchPoints[0];
-            if (isClick &&
-                    (Math.abs(tp.x - tp.startX) > clickThreshold ||
-                     Math.abs(tp.y - tp.startY) > clickThreshold)) {
-                isClick = false;
-            }
-            dh += tp.x - tp.previousX;
-            dv += tp.y - tp.previousY;
-
-            tp = touchPoints[1];
-            if (isClick &&
-                    (Math.abs(tp.x - tp.startX) > clickThreshold ||
-                     Math.abs(tp.y - tp.startY) > clickThreshold)) {
-                isClick = false;
-            }
-            dh += tp.x - tp.previousX;
-            dv += tp.y - tp.previousY;
-
-            // As we added up the movement of the two fingers, let's divide it again by 2
-            dh /= 2;
-            dv /= 2;
-
-            UInput.scrollMouse(dh, dv);
-        }
-
-        touchPoints: [
-            TouchPoint {
-                id: point1
-            },
-            TouchPoint {
-                id: point2
-            }
-        ]
+    Icon {
+        id: touchpadIcon
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: (root.touchpadHeight - height) / 2
+        height: internalGu * 8
+        width: height
+        name: "input-touchpad-symbolic"
+        color: LomiriColors.ash
     }
 
     RowLayout {
+        id: buttonRow
+        objectName: "buttonRow"
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: -internalGu * 1 }
         height: internalGu * 10
         spacing: internalGu * 1
+        visible: root.buttonsEnabled
 
-        MouseArea {
+        Item {
             id: leftButton
             objectName: "leftButton"
             Layout.fillWidth: true
             Layout.fillHeight: true
-            onPressed: UInput.pressMouse(UInput.ButtonLeft);
-            onReleased: UInput.releaseMouse(UInput.ButtonLeft);
             property bool highlight: false
             LomiriShape {
                 anchors.fill: parent
-                backgroundColor: leftButton.highlight || leftButton.pressed ? LomiriColors.ash : LomiriColors.inkstone
+                backgroundColor: leftButton.highlight || root.leftPressed ? LomiriColors.ash : LomiriColors.inkstone
                 Behavior on backgroundColor { ColorAnimation { duration: LomiriAnimation.FastDuration } }
             }
         }
 
-        MouseArea {
+        Item {
             id: rightButton
             objectName: "rightButton"
             Layout.fillWidth: true
             Layout.fillHeight: true
-            onPressed: UInput.pressMouse(UInput.ButtonRight);
-            onReleased: UInput.releaseMouse(UInput.ButtonRight);
             property bool highlight: false
             LomiriShape {
                 anchors.fill: parent
-                backgroundColor: rightButton.highlight || rightButton.pressed ? LomiriColors.ash : LomiriColors.inkstone
+                backgroundColor: rightButton.highlight || root.rightPressed ? LomiriColors.ash : LomiriColors.inkstone
                 Behavior on backgroundColor { ColorAnimation { duration: LomiriAnimation.FastDuration } }
             }
         }
@@ -249,15 +195,13 @@ Item {
     }
 
     AbstractButton {
-        id: oskButton
-        objectName: "oskButton"
+        id: settingsButton
+        objectName: "settingsButton"
         anchors { right: disconnectButton.left; top: parent.top; margins: internalGu * 2 }
         height: internalGu * 6
         width: height
 
-        onClicked: {
-            settings.oskEnabled = !settings.oskEnabled
-        }
+        onClicked: Qt.openUrlExternally("settings:///system/mouse")
 
         Rectangle {
             anchors.fill: parent
@@ -268,15 +212,15 @@ Item {
         Icon {
             anchors.fill: parent
             anchors.margins: internalGu * 1.5
-            name: "input-keyboard-symbolic"
-            color: settings.oskEnabled ? LomiriColors.porcelain : LomiriColors.red
+            name: "settings"
+            color: LomiriColors.porcelain
         }
     }
 
     AbstractButton {
         id: rotateButton
         objectName: "rotateButton"
-        anchors { right: oskButton.left; top: parent.top; margins: internalGu * 2 }
+        anchors { right: settingsButton.left; top: parent.top; margins: internalGu * 2 }
         height: internalGu * 6
         width: height
         visible: root.showRotateButton
@@ -300,7 +244,7 @@ Item {
     InputMethod {
         id: inputMethod
         // Don't resize when there is only one screen to avoid resize clashing with the InputMethod in the Shell.
-        enabled: root.oskEnabled && settings.oskEnabled && !tutorial.running
+        enabled: root.oskEnabled && AccountsService.virtualTouchpadOsk && !tutorial.running
         objectName: "inputMethod"
         anchors.fill: parent
     }
@@ -366,8 +310,8 @@ Item {
         id: tutorial
         objectName: "tutorialAnimation"
 
-        PropertyAction { targets: [leftButton, rightButton, oskButton]; property: "enabled"; value: false }
-        PropertyAction { targets: [leftButton, rightButton, oskButton]; property: "opacity"; value: 0 }
+        PropertyAction { targets: [leftButton, rightButton, settingsButton]; property: "enabled"; value: false }
+        PropertyAction { targets: [leftButton, rightButton, settingsButton, touchpadIcon]; property: "opacity"; value: 0 }
         PropertyAction { target: tutorialLabel; property: "text"; value: i18n.tr("Your device is now connected to an external display. Use this screen as a touch pad to interact with the pointer.") }
         LomiriNumberAnimation { targets: [tutorialLabel, tutorialImage]; property: "opacity"; to: 1; duration: LomiriAnimation.FastDuration }
         PropertyAction { target: tutorial; property: "paused"; value: true }
@@ -452,8 +396,8 @@ Item {
         PauseAnimation { duration: 2000 }
         LomiriNumberAnimation { target: tutorialLabel; property: "opacity"; to: 0; duration: LomiriAnimation.FastDuration }
 
-        LomiriNumberAnimation { target: oskButton; property: "opacity"; to: 1 }
-        PropertyAction { targets: [leftButton, rightButton, oskButton]; property: "enabled"; value: true }
+        LomiriNumberAnimation { targets: [settingsButton, touchpadIcon]; property: "opacity"; to: 1 }
+        PropertyAction { targets: [leftButton, rightButton, settingsButton]; property: "enabled"; value: true }
 
         PropertyAction { target: settings; property: "touchpadTutorialHasRun"; value: true }
     }

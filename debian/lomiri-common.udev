@@ -1,2 +1,5 @@
 # Make local foreground session able to inject input
 KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess"
+
+# Lomiri's virtual touchpad should be treated as external (so it won't be disabled when a mouse is connected)
+ACTION=="add|change", KERNEL=="event*", ATTRS{name}=="lomiri-virtual-touchpad", ENV{ID_INTEGRATION}="external"

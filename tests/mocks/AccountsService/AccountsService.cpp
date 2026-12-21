@@ -34,7 +34,9 @@ AccountsService::AccountsService(QObject* parent)
     m_demoEdgesCompleted(),
     m_usersModel(new UsersModel(this)),
     m_pinCodePromptManager("PinPrompt.qml"),
-    m_pincodeLength(4)
+    m_pincodeLength(4),
+    m_virtualTouchpadButtons(true),
+    m_virtualTouchpadOsk(true)
 {
 }
 
@@ -257,4 +259,26 @@ void AccountsService::setKeymaps(const QStringList &keymaps)
         m_kbdMap = keymaps;
         Q_EMIT keymapsChanged();
     }
+}
+
+bool AccountsService::virtualTouchpadButtons() const
+{
+    return m_virtualTouchpadButtons;
+}
+
+void AccountsService::setVirtualTouchpadButtons(bool virtualTouchpadButtons)
+{
+    m_virtualTouchpadButtons = virtualTouchpadButtons;
+    Q_EMIT virtualTouchpadButtonsChanged();
+}
+
+bool AccountsService::virtualTouchpadOsk() const
+{
+    return m_virtualTouchpadOsk;
+}
+
+void AccountsService::setVirtualTouchpadOsk(bool virtualTouchpadOsk)
+{
+    m_virtualTouchpadOsk = virtualTouchpadOsk;
+    Q_EMIT virtualTouchpadOskChanged();
 }

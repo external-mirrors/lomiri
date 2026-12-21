@@ -62,6 +62,8 @@
 #define PROP_TOUCHPAD_SCROLL_SPEED             QStringLiteral("TouchpadScrollSpeed")
 #define PROP_TOUCHPAD_TAP_TO_CLICK             QStringLiteral("TouchpadTapToClick")
 #define PROP_TOUCHPAD_TWO_FINGER_SCROLL        QStringLiteral("TouchpadTwoFingerScroll")
+#define PROP_VIRTUAL_TOUCHPAD_BUTTONS          QStringLiteral("VirtualTouchpadButtons")
+#define PROP_VIRTUAL_TOUCHPAD_OSK              QStringLiteral("VirtualTouchpadOsk")
 
 using StringMap = QMap<QString,QString>;
 using StringMapList = QList<StringMap>;
@@ -115,6 +117,8 @@ AccountsService::AccountsService(QObject* parent, const QString &user)
     registerProperty(IFACE_LOMIRI, PROP_DEMO_EDGES_COMPLETED, QStringLiteral("demoEdgesCompletedChanged"));
     registerProperty(IFACE_LOMIRI_PRIVATE, PROP_FAILED_FINGERPRINT_LOGINS, QStringLiteral("failedFingerprintLoginsChanged"));
     registerProperty(IFACE_LOMIRI_PRIVATE, PROP_FAILED_LOGINS, QStringLiteral("failedLoginsChanged"));
+    registerProperty(IFACE_UBUNTU_INPUT, PROP_VIRTUAL_TOUCHPAD_BUTTONS, QStringLiteral("virtualTouchpadButtonsChanged"));
+    registerProperty(IFACE_UBUNTU_INPUT, PROP_VIRTUAL_TOUCHPAD_OSK, QStringLiteral("virtualTouchpadOskChanged"));
 
     registerProxy(IFACE_UBUNTU_INPUT, PROP_MOUSE_CURSOR_SPEED,
                   m_syscompInput, QStringLiteral("setMouseCursorSpeed"));
@@ -355,6 +359,18 @@ uint AccountsService::failedLogins() const
 void AccountsService::setFailedLogins(uint failedLogins)
 {
     setProperty(IFACE_LOMIRI_PRIVATE, PROP_FAILED_LOGINS, failedLogins);
+}
+
+bool AccountsService::virtualTouchpadButtons() const
+{
+    auto value = getProperty(IFACE_UBUNTU_INPUT, PROP_VIRTUAL_TOUCHPAD_BUTTONS);
+    return value.isValid() ? value.toBool() : true;
+}
+
+bool AccountsService::virtualTouchpadOsk() const
+{
+    auto value = getProperty(IFACE_UBUNTU_INPUT, PROP_VIRTUAL_TOUCHPAD_OSK);
+    return value.isValid() ? value.toBool() : true;
 }
 
 // ====================================================
