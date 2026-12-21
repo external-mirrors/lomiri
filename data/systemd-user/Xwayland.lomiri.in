@@ -29,10 +29,9 @@ ARGS=""
 XWAYLAND_SHM=$(device-info get XwaylandShm)
 HAS_XWAYLAND_SHM=$?
 
-# Default to shm mode on for hybris
-if [ "$HAS_XWAYLAND_SHM" = "1" ]; then
-    [ -f /system/build.prop ] && ARGS="$ARGS -shm"
-elif [ "$HAS_XWAYLAND_SHM" = "0" ]; then
+# Make it possible for device port maintainers to use shm
+# mode in case the hw-accelerated default rendering fails.
+if [ "$HAS_XWAYLAND_SHM" = "0" ]; then
     if [ "$XWAYLAND_SHM" = "true" ]; then
         ARGS="$ARGS -shm"
     fi
