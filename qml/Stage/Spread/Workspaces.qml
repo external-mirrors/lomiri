@@ -142,10 +142,20 @@ Item {
 
             // Get the screen size based on screen's current orientation
             readonly property var screenSize: screen.availableModes[screen.currentModeIndex].size
-            readonly property real screenWidth: screenIsLandscape ? screenSize.width >= screenSize.height ? screenSize.width : screenSize.height
-                                                                           : screenSize.width >= screenSize.height ? screenSize.height : screenSize.width
-            readonly property real screenHeight: screenIsLandscape ? screenSize.width >= screenSize.height ? screenSize.height : screenSize.width
-                                                                            : screenSize.width >= screenSize.height ? screenSize.width : screenSize.height
+            readonly property real screenWidth: {
+                let ret = screenIsLandscape ? screenSize.width >= screenSize.height ?
+                              screenSize.width : screenSize.height :
+                          screenSize.width >= screenSize.height ?
+                              screenSize.height : screenSize.width;
+                return ret / screen.scale;
+            }
+            readonly property real screenHeight: {
+                let ret = screenIsLandscape ? screenSize.width >= screenSize.height ?
+                              screenSize.height : screenSize.width :
+                          screenSize.width >= screenSize.height ?
+                              screenSize.width : screenSize.height;
+                return ret / screen.scale;
+            }
 
             readonly property real screenSpaceHeight: root.availableDesktopArea.height
             readonly property real screenSpaceWidth: root.availableDesktopArea.width
