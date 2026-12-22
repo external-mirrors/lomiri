@@ -199,7 +199,7 @@ StyledItem {
                         color: userList.currentIndex !== index ? theme.palette.normal.raised
                                                                : theme.palette.normal.raisedSecondaryText
                         font.weight: userList.currentIndex === index ? Font.Normal : Font.Light
-                        font.pointSize: units.gu(2)
+                        font.pointSize: units.gu(1)
 
                         width: highlightItem.width
                                 && contentWidth > highlightItem.width - userIcon.width - units.gu(4)
