@@ -694,7 +694,7 @@ StyledItem {
             readonly property bool focusedSurfaceIsFullscreen: shell.topLevelSurfaceList.focusedWindow
                 ? shell.topLevelSurfaceList.focusedWindow.state == Mir.FullscreenState
                 : false
-            fullscreenMode: (focusedSurfaceIsFullscreen && !LightDMService.greeter.active && launcher.progress == 0 && !stage.spreadShown)
+            fullscreenMode: (focusedSurfaceIsFullscreen && !(greeter && greeter.active) && launcher.progress == 0 && !stage.spreadShown)
                             || greeter.hasLockedApp
             greeterShown: greeter && greeter.shown
             hasKeyboard: shell.hasKeyboard
