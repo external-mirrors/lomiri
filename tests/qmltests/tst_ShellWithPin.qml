@@ -142,6 +142,7 @@ Item {
         when: windowShown
 
         function createShell() {
+            LightDM.Greeter.active = true;
             var shell = createTemporaryObject(shellComponent, shellRect);
             removeTimeConstraintsFromSwipeAreas(shell);
             tryCompare(shell, "waitingOnGreeter", false); // will be set when greeter is all ready
@@ -535,6 +536,7 @@ Item {
            loaded, they would be able to get into the session before the
            lockscreen appeared. Make sure that doesn't happen. */
         function test_earlyDisable() {
+            LightDM.Greeter.active = true;
             var shell = createTemporaryObject(shellComponent, shellRect);
 
             // Confirm that we start disabled

@@ -24,7 +24,7 @@ static Greeter *singleton = nullptr;
 
 GreeterPrivate::GreeterPrivate(Greeter* parent)
   : m_greeter(new QLightDM::Greeter(parent)),
-    m_active(false),
+    m_active(true),
     responded(false),
     everResponded(false),
     promptless(false),

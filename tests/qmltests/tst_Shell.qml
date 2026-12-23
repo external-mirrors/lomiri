@@ -590,6 +590,7 @@ Rectangle {
             // FIXME: The first shell created in the testcase sometimes doesn't
             // receive Alt keypresses. Creating and destroying a shell seems
             // to fix it.
+            LightDM.Greeter.active = true;
             var localShell = createTemporaryObject(shellComponent, shellRect);
             localShell.destroy();
             tearDown();
@@ -622,6 +623,7 @@ Rectangle {
             }
 
             shellRect.state = formFactor;
+            LightDM.Greeter.active = true;
             shell = createTemporaryObject(shellComponent, shellRect);
             panelState = testCase.findInvisibleChild(shell, "panelState");
             removeTimeConstraintsFromSwipeAreas(shell);

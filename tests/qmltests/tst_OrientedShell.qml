@@ -1521,6 +1521,7 @@ Rectangle {
             ldmUserMode = userMode; // Set the mode for LightDM ( default is "single" )
 
             // reload our test subject to get it in a fresh state once again
+            LightDM.Greeter.active = true;
             var orientedShell = createTemporaryObject(shellComponent, shellRect);
 
             removeTimeConstraintsFromSwipeAreas(orientedShell);

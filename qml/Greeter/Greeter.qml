@@ -168,6 +168,7 @@ Showable {
         property int currentIndex: Math.max(selectUserIndex, 0)
         readonly property bool waiting: LightDMService.prompts.count == 0 && !root.forcedUnlock
         property bool isLockscreen // true when we are locking an active session, rather than first user login
+        property bool initialized: false
         readonly property bool secureFingerprint: isLockscreen &&
                                                   AccountsService.failedFingerprintLogins <
                                                   root.failedFingerprintLoginsDisableAttempts
@@ -235,15 +236,6 @@ Showable {
             }
         }
 
-        function checkForcedUnlock(hideNow) {
-            if (forcedUnlock && shown) {
-                hideView();
-                if (hideNow) {
-                    ShellNotifier.greeter.hide(true); // skip hide animation
-                }
-            }
-        }
-
         function showFingerprintMessage(msg) {
             d.selectUser(d.currentIndex);
             LightDMService.prompts.prepend(msg, LightDMService.prompts.Error);
@@ -260,8 +252,20 @@ Showable {
         }
     }
 
-    onForcedUnlockChanged: d.checkForcedUnlock(false /* hideNow */)
-    Component.onCompleted: d.checkForcedUnlock(true /* hideNow */)
+    onForcedUnlockChanged: {
+        if (shown && forcedUnlock) {
+            d.hideView();
+        }
+    }
+
+    Component.onCompleted: {
+        // When the greeter is (re)created, check if the device is already unlocked
+        if (shown && (forcedUnlock || !LightDMService.greeter.active)) {
+            d.hideView();
+            ShellNotifier.greeter.hide(true); // skip hide animation
+        }
+        d.initialized = true;
+    }
 
     onLockedChanged: {
         if (!locked) {
@@ -575,6 +579,7 @@ Showable {
         target: LightDMService.greeter
         property: "active"
         value: root.active
+        when: d.initialized // only sync after the old value is read during initialization
     }
 
     Binding {

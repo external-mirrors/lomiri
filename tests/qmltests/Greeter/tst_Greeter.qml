@@ -157,6 +157,7 @@ Item {
             tryCompare(loader, "status", Loader.Null);
             tryCompare(loader, "item", null);
             tryCompare(loader, "itemDestroyed", true);
+            LightDM.Greeter.active = true;
             loader.active = true;
             tryCompare(loader, "status", Loader.Ready);
             removeTimeConstraintsFromSwipeAreas(loader.item);
