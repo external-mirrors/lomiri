@@ -4,7 +4,6 @@ add_executable(${SHELL_APP}
     ApplicationArguments.cpp
     main.cpp
     CachingNetworkManagerFactory.cpp
-    DisplayConfigurationStorage.cpp
     LomiriApplication.cpp
     LomiriCommandLineParser.cpp
     UnixSignalHandler.cpp

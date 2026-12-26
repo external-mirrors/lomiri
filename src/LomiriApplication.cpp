@@ -35,7 +35,6 @@
 #include "LomiriCommandLineParser.h"
 #include "DebuggingController.h"
 #include "WindowManagementPolicy.h"
-#include "DisplayConfigurationStorage.h"
 
 #include <QDebug>
 
