@@ -29,9 +29,6 @@
 #include <libintl.h>
 #include <deviceinfo.h>
 
-// qtmir
-#include <qtmir/displayconfigurationstorage.h>
-
 // local
 #include <paths.h>
 #include "CachingNetworkManagerFactory.h"
@@ -44,8 +41,7 @@
 
 
 LomiriApplication::LomiriApplication(int & argc, char ** argv)
-    : qtmir::MirServerApplication(argc, argv, { qtmir::SetWindowManagementPolicy<WindowManagementPolicy>(),
-                                                qtmir::SetDisplayConfigurationStorage<DisplayConfigurationStorage>() })
+    : qtmir::MirServerApplication(argc, argv, { qtmir::SetWindowManagementPolicy<WindowManagementPolicy>() })
     , m_qmlArgs(this)
 {
     setApplicationName(QStringLiteral("lomiri"));
