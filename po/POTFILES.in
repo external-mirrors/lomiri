@@ -492,8 +492,6 @@ src/CachingNetworkManagerFactory.cpp
 src/CachingNetworkManagerFactory.h
 src/DebuggingController.cpp
 src/DebuggingController.h
-src/DisplayConfigurationStorage.cpp
-src/DisplayConfigurationStorage.h
 src/liblomiri-private/abstractdbusservicemonitor.cpp
 src/liblomiri-private/abstractdbusservicemonitor.h
 src/liblomiri-private/lomiridbusobject.cpp
