@@ -46,6 +46,7 @@ FocusScope {
         readonly property bool decorated:  surface ? surface.type === Mir.UtilityType
                                                        || surface.type === Mir.DialogType
                                                        || surface.type === Mir.NormalType
+                                                       || surface.type === Mir.FreeStyleType
                                                        || surface.type === Mir.SatelliteType
                                                    : false
 
