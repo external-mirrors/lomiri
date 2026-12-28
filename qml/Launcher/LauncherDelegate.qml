@@ -215,7 +215,8 @@ Item {
             spacing: units.gu(.5)
             Repeater {
                 objectName: "surfacePipRepeater"
-                model: Math.min(3, root.surfaceCount)
+                // A running app always gets at least one pip, even before its first window maps
+                model: root.itemRunning ? Math.max(1, Math.min(3, root.surfaceCount)) : 0
                 Rectangle {
                     objectName: "runningHighlight" + index
                     width: units.gu(0.25)
