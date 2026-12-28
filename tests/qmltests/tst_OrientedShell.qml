@@ -1178,6 +1178,29 @@ Rectangle {
             compare(lomiriSettings.usageMode, "Windowed");
         }
 
+        function test_overrideStagedOnDesktop() {
+            // Turning off "Desktop mode" must leave the windowed layout on
+            // desktop-class devices too, not only on phones and tablets.
+            var oldWidth = shellRect.width;
+            var oldHeight = shellRect.height;
+            shellRect.width = units.gu(160);
+            shellRect.height = units.gu(100);
+
+            MockInputDeviceBackend.addMockDevice("/mouse0", InputInfo.Mouse);
+            var orientedShell = loadShell("desktop");
+            var shell = findChild(orientedShell, "shell");
+            tryCompare(shell, "usageScenario", "desktop");
+
+            usageModeSelector.selectStaged();
+            tryCompare(shell, "usageScenario", "tablet");
+
+            usageModeSelector.selectWindowed();
+            tryCompare(shell, "usageScenario", "desktop");
+
+            shellRect.width = oldWidth;
+            shellRect.height = oldHeight;
+        }
+
         function test_overrideWindowed() {
             var orientedShell = loadShell("mako")
             var shell = findChild(orientedShell, "shell");

@@ -314,16 +314,16 @@ Item {
                 return "desktop";
             } else if (deviceConfiguration.category === "phone") {
                 return "phone";
-            } else if (deviceConfiguration.category === "tablet") {
+            } else if (deviceConfiguration.category === "tablet") {
                 return "tablet";
-            } else {
-                if (screen.formFactor === Screen.Tablet) {
-                    return "tablet";
-                } else if (screen.formFactor === Screen.Phone) {
-                    return "phone";
-                } else {
-                    return "desktop";
-                }
+            } else if (screen.formFactor === Screen.Phone) {
+                return "phone";
+            } else {
+                // Staged mode was requested, e.g. by turning off the "Desktop
+                // mode" switch in the session indicator. Honor it on
+                // desktop-class devices too instead of falling back to the
+                // windowed layout, which made that switch a no-op there.
+                return Math.min(root.width, root.height) > units.gu(60) ? "tablet" : "phone";
             }
         }
 
