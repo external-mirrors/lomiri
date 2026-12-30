@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: unity8\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 11:37+0000\n"
-"PO-Revision-Date: 2026-12-30 02:01+0000\n"
+"PO-Revision-Date: 2027-01-01 18:36+0000\n"
 "Last-Translator: Alagirisamy Rengaraj "
 "<ahalyachinnasamy1967@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/lomiri/lomiri/ta/>"
@@ -149,7 +149,7 @@ msgstr "வெளியேறு"
 #: qml/Greeter/GreeterView.qml:452 qml/Wizard/Pages/passcode-confirm.qml:32
 #: qml/Wizard/Pages/passcode-set.qml:32
 msgid "Cancel"
-msgstr "விலக்கு"
+msgstr "விலக்கவும்"
 
 #: qml/Components/Dialogs.qml:223
 msgctxt "Title: Reboot dialog"
@@ -567,7 +567,7 @@ msgstr "டெச்க்டாப் சூழலைத் தேர்ந்�
 
 #: qml/Launcher/Drawer.qml:239
 msgid "Search…"
-msgstr "தேடு…"
+msgstr "தேடல்…"
 
 #: qml/Launcher/PullToRefreshScopeStyle.qml:56
 msgid "Pull to refresh…"
