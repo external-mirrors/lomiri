@@ -46,6 +46,11 @@ FocusScope {
         readonly property bool decorated:  surface ? surface.type === Mir.UtilityType
                                                        || surface.type === Mir.DialogType
                                                        || surface.type === Mir.NormalType
+                                                       // Freestyle is what Mir gives Wayland and normal X11 windows;
+                                                       // leave out the ones that should not be decorated, such as X11
+                                                       // override-redirect popups (undefined if qtmir does not know)
+                                                       || (surface.type === Mir.FreeStyleType
+                                                           && surface.serverSideDecorated !== false)
                                                        || surface.type === Mir.SatelliteType
                                                    : false
 
