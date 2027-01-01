@@ -52,11 +52,10 @@ Instantiator {
             return;
 
         let firstScreen = root.objectAt(0);
-        let target = firstScreen.screen.workspaces.get(0);
 
         for (let i = removedScreen.screen.workspaces.count - 1; i >= 0; i--) {
             let source = removedScreen.screen.workspaces.get(i);
-            WorkspaceManager.moveWorkspaceContentToWorkspace(target, source);
+            WorkspaceManager.destroyWorkspace(source);
         }
 
         // Cause a removal of the external monitor to re-activate the internal screen
